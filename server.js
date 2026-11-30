@@ -103,8 +103,15 @@ async function renderJob(jobId, body) {
   inputProps: props,
   browserExecutable: '/usr/bin/chromium',
   chromiumOptions: {
-    gl: 'angle',
-  },
+  gl: 'angle',
+  args: [
+    '--use-gl=angle',
+    '--use-angle=swiftshader',
+    '--enable-webgl',
+    '--ignore-gpu-blacklist',
+    '--disable-gpu-sandbox',
+  ],
+},
 });
 
     // Subir MP4 a R2
