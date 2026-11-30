@@ -13,7 +13,7 @@
   "type": "module",
   "dependencies": {
     "@aws-sdk/client-s3": "^3.600.0",
-    "@react-three/fiber": "^8.17.10",
+    "@react-three/fiber": "^9.0.0",
     "@remotion/bundler": "^4.0.547",
     "@remotion/cli": "^4.0.547",
     "@remotion/google-fonts": "^4.0.547",
