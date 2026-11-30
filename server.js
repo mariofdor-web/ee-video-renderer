@@ -25,9 +25,16 @@ const r2 = new S3Client({
 });
 
 const BUCKET = 'ee-videos-audio';
+const R2_PUBLICO = 'https://pub-23f19a61958d4d0f9b21dfbf21caf071.r2.dev';
+
+// Railway no tiene GPU: swangle dibuja WebGL/Three.js por software.
+const CHROMIUM = {
+  browserExecutable: '/usr/bin/chromium',
+  chromiumOptions: { gl: 'swangle' },
+};
 
 // ── Estado en memoria de los jobs ──────────────────────────────────────────────
-// { [jobId]: { status: 'pending'|'done'|'error', mp4Key, error, createdAt } }
+// { [jobId]: { status: 'pending'|'done'|'error', mp4Key, mp4Url, error, createdAt } }
 const jobs = {};
 
 // Limpiar jobs viejos cada hora (> 2h)
@@ -51,7 +58,7 @@ async function getBundled() {
   return bundled;
 }
 
-// ── Función de render en background ───────────────────────────────────────────
+// ── Render en background ──────────────────────────────────────────────────────
 async function renderJob(jobId, body) {
   const { guion, audioUrl, audioBase64, titulo, duracionSeg, escenas, tiempos } = body;
   const slug = titulo.toLowerCase().replace(/[^a-z0-9]/g, '-').substring(0, 30);
@@ -60,6 +67,7 @@ async function renderJob(jobId, body) {
 
   let audioSrc = audioUrl || '';
   let audioKey = null;
+  const inicio = Date.now();
 
   try {
     if (audioBase64) {
@@ -73,7 +81,7 @@ async function renderJob(jobId, body) {
         Body: audioBuffer,
         ContentType: 'audio/mpeg',
       }));
-      audioSrc = `https://pub-23f19a61958d4d0f9b21dfbf21caf071.r2.dev/${audioKey}`;
+      audioSrc = `${R2_PUBLICO}/${audioKey}`;
       console.log(`[${jobId}] Audio en R2: ${audioSrc}`);
     }
 
@@ -91,28 +99,26 @@ async function renderJob(jobId, body) {
       serveUrl: bundleLocation,
       id: 'EEVideo',
       inputProps: props,
-      browserExecutable: '/usr/bin/chromium',
+      ...CHROMIUM,
     });
 
-    console.log(`[${jobId}] Renderizando...`);
+    console.log(`[${jobId}] Renderizando ${composition.durationInFrames} frames...`);
+    let ultimoLog = -1;
     await renderMedia({
-  composition,
-  serveUrl: bundleLocation,
-  codec: 'h264',
-  outputLocation: outputPath,
-  inputProps: props,
-  browserExecutable: '/usr/bin/chromium',
-  chromiumOptions: {
-  gl: 'angle',
-  args: [
-    '--use-gl=angle',
-    '--use-angle=swiftshader',
-    '--enable-webgl',
-    '--ignore-gpu-blacklist',
-    '--disable-gpu-sandbox',
-  ],
-},
-});
+      composition,
+      serveUrl: bundleLocation,
+      codec: 'h264',
+      outputLocation: outputPath,
+      inputProps: props,
+      ...CHROMIUM,
+      onProgress: ({ progress }) => {
+        const pct = Math.floor(progress * 10) * 10;
+        if (pct !== ultimoLog) {
+          ultimoLog = pct;
+          console.log(`[${jobId}] ${pct}%`);
+        }
+      },
+    });
 
     // Subir MP4 a R2
     const mp4Key = `mp4/${slug}-${jobId}.mp4`;
@@ -125,7 +131,6 @@ async function renderJob(jobId, body) {
     }));
     console.log(`[${jobId}] MP4 subido a R2: ${mp4Key}`);
 
-    // Limpiar local
     fs.unlinkSync(outputPath);
     if (audioKey) {
       await r2.send(new DeleteObjectCommand({ Bucket: BUCKET, Key: audioKey })).catch(() => {});
@@ -133,8 +138,8 @@ async function renderJob(jobId, body) {
 
     jobs[jobId].status = 'done';
     jobs[jobId].mp4Key = mp4Key;
-    jobs[jobId].mp4Url = `https://pub-23f19a61958d4d0f9b21dfbf21caf071.r2.dev/${mp4Key}`;
-    console.log(`[${jobId}] Listo.`);
+    jobs[jobId].mp4Url = `${R2_PUBLICO}/${mp4Key}`;
+    console.log(`[${jobId}] Listo en ${Math.round((Date.now() - inicio) / 1000)} s.`);
 
   } catch (err) {
     console.error(`[${jobId}] Error:`, err.message);
@@ -147,7 +152,7 @@ async function renderJob(jobId, body) {
   }
 }
 
-// ── POST /render — recibe el job, responde inmediato ──────────────────────────
+// ── POST /render — recibe el job y responde de inmediato ──────────────────────
 app.post('/render', (req, res) => {
   const { guion, titulo, audioUrl, audioBase64 } = req.body;
 
@@ -161,39 +166,28 @@ app.post('/render', (req, res) => {
   const jobId = crypto.randomUUID();
   jobs[jobId] = { status: 'pending', createdAt: Date.now() };
 
-  // Render en background — NO await
-  renderJob(jobId, req.body);
+  renderJob(jobId, req.body); // sin await: corre en background
 
-  // Respuesta inmediata
   res.status(202).json({ jobId });
 });
 
-// ── GET /status/:jobId — n8n hace polling aquí ────────────────────────────────
+// ── GET /status/:jobId — n8n consulta aquí ────────────────────────────────────
 app.get('/status/:jobId', (req, res) => {
   const job = jobs[req.params.jobId];
   if (!job) return res.status(404).json({ error: 'Job no encontrado' });
-
-  if (job.status === 'pending') {
-    return res.json({ status: 'pending' });
-  }
-  if (job.status === 'error') {
-    return res.json({ status: 'error', error: job.error });
-  }
-  // done
+  if (job.status === 'pending') return res.json({ status: 'pending' });
+  if (job.status === 'error') return res.json({ status: 'error', error: job.error });
   res.json({ status: 'done', mp4Url: job.mp4Url, mp4Key: job.mp4Key });
 });
-
-// ── GET /download/:jobId — devuelve el MP4 y lo borra de R2 ──────────────────
-// (alternativa: n8n descarga directo desde la URL de R2)
 
 app.get('/health', (req, res) => res.json({ status: 'ok', jobs: Object.keys(jobs).length }));
 
 app.get('/chrome-path', (req, res) => {
   const { execSync } = require('child_process');
   try {
-    const path1 = execSync('which chromium 2>/dev/null || echo "no"').toString().trim();
-    res.json({ chromium: path1 });
-  } catch(e) {
+    const p = execSync('which chromium 2>/dev/null || echo "no"').toString().trim();
+    res.json({ chromium: p });
+  } catch (e) {
     res.json({ error: e.message });
   }
 });
