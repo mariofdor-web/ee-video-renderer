@@ -96,13 +96,16 @@ async function renderJob(jobId, body) {
 
     console.log(`[${jobId}] Renderizando...`);
     await renderMedia({
-      composition,
-      serveUrl: bundleLocation,
-      codec: 'h264',
-      outputLocation: outputPath,
-      inputProps: props,
-      browserExecutable: '/usr/bin/chromium',
-    });
+  composition,
+  serveUrl: bundleLocation,
+  codec: 'h264',
+  outputLocation: outputPath,
+  inputProps: props,
+  browserExecutable: '/usr/bin/chromium',
+  chromiumOptions: {
+    gl: 'angle',
+  },
+});
 
     // Subir MP4 a R2
     const mp4Key = `mp4/${slug}-${jobId}.mp4`;
