@@ -72,7 +72,7 @@ const Defs = () => (
 );
 
 // ─── Fondo 3D con Three.js ────────────────────────────────────────────────
-const PARTICULAS_N = 280;
+const PARTICULAS_N = 80;
 
 const Fondo3D = ({ acento, fondo, f }) => {
   const { width, height } = useVideoConfig();
