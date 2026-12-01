@@ -91,14 +91,204 @@ function camaraLook(encDef, f, durFrames) {
   return { x: lx + drift, y: ly + drift * 0.3, z: lz };
 }
 
-// ─── Utils Three.js ───────────────────────────────────────────────────────
+// ─── Objetos 3D ───────────────────────────────────────────────────────────
 const hexCol = (h) => {
   const s = String(h||'#888888').replace('#','');
   const v = s.padEnd(6,'0').slice(0,6);
-  return new THREE.Color(parseInt(v.slice(0,2),16)/255, parseInt(v.slice(2,4),16)/255, parseInt(v.slice(4,6),16)/255);
+  const r = parseInt(v.slice(0,2),16)/255;
+  const g = parseInt(v.slice(2,4),16)/255;
+  const b = parseInt(v.slice(4,6),16)/255;
+  return new THREE.Color(r,g,b);
 };
-const matStd   = (col, rough=0.7, metal=0) => new THREE.MeshStandardMaterial({ color: hexCol(col), roughness: rough, metalness: metal });
+
+// Materiales reutilizables por color
+const matStd  = (col, rough=0.7, metal=0) => new THREE.MeshStandardMaterial({ color: hexCol(col), roughness: rough, metalness: metal });
 const matBasic = (col, op=1) => new THREE.MeshBasicMaterial({ color: hexCol(col), transparent: op<1, opacity: op });
+
+function buildCamion(scene, col) {
+  const g = new THREE.Group();
+  const cajaMat = matStd('#d0c8b8', 0.7);
+  const cabMat  = matStd(col, 0.5, 0.2);
+  const negro   = matStd('#111111', 1);
+  const intM    = new THREE.MeshStandardMaterial({ color: hexCol('#040402'), side: THREE.BackSide });
+  const vidrio  = matStd('#3a4a60', 0.3, 0.5);
+
+  const caja = new THREE.Mesh(new THREE.BoxGeometry(7,3.2,3.6), cajaMat);
+  caja.position.set(-1.5,0.4,0); caja.castShadow=true; g.add(caja);
+  const interior = new THREE.Mesh(new THREE.BoxGeometry(6.6,2.8,3.2), intM);
+  interior.position.set(-1.5,0.4,0); g.add(interior);
+
+  // Cruz blanca
+  const cruMat = matBasic('#ffffff');
+  const cv = new THREE.Mesh(new THREE.BoxGeometry(0.15,1.2,0.08), cruMat);
+  cv.position.set(-1.5,0.4,1.86); g.add(cv);
+  const ch = new THREE.Mesh(new THREE.BoxGeometry(1.2,0.15,0.08), cruMat);
+  ch.position.set(-1.5,0.4,1.86); g.add(ch);
+
+  const cab = new THREE.Mesh(new THREE.BoxGeometry(3,3.2,3.6), cabMat);
+  cab.position.set(3.5,0.3,0); cab.castShadow=true; g.add(cab);
+  const para = new THREE.Mesh(new THREE.BoxGeometry(0.1,1.8,2.8), vidrio);
+  para.position.set(5.05,0.6,0); g.add(para);
+  const ch2 = new THREE.Mesh(new THREE.BoxGeometry(10,0.5,3.2), negro);
+  ch2.position.set(0,-1.4,0); g.add(ch2);
+
+  const rGeo = new THREE.CylinderGeometry(0.85,0.85,0.5,14);
+  [[-3,1.7],[-3,-1.7],[0,1.7],[0,-1.7],[3.5,1.7],[3.5,-1.7]].forEach(([x,z])=>{
+    const r = new THREE.Mesh(rGeo, negro);
+    r.rotation.z=Math.PI/2; r.position.set(x,-1.65,z); g.add(r);
+  });
+  // Faro
+  const farMat = matBasic('#fff4c4');
+  [[5.05,-0.4,0.8],[5.05,-0.4,-0.8]].forEach(([x,y,z])=>{
+    const f2 = new THREE.Mesh(new THREE.BoxGeometry(0.1,0.4,0.4), farMat);
+    f2.position.set(x,y,z); g.add(f2);
+  });
+  g.position.set(2,0,0);
+  scene.add(g);
+  return g;
+}
+
+function buildPersonas(scene, n, acento) {
+  const cols = ['#EA0A0A','#2f7ac7','#f2c230',C.verde,'#d64f8c',C.naranja,'#aaaaaa'];
+  const pieles = ['#6b3a24','#7a4a2a','#5a2e18','#8a5a3a','#4a2010'];
+  const alturas = [1.1,1.0,1.15,0.95,1.05,0.65,1.1,1.0];
+  const g = new THREE.Group();
+  for (let i=0; i<Math.min(n,8); i++) {
+    const pg = new THREE.Group();
+    const h = alturas[i%alturas.length];
+    const an = h<0.8 ? 0.20 : 0.30;
+    const mat = matStd(cols[i%cols.length], 0.8);
+    const piel = matStd(pieles[i%pieles.length], 0.9);
+    const cuerpo = new THREE.Mesh(new THREE.CylinderGeometry(an,an*0.85,h*1.1,8), mat);
+    cuerpo.position.set(0,0,0); cuerpo.castShadow=true; pg.add(cuerpo);
+    const cabR = h<0.8 ? 0.21 : 0.27;
+    const cab = new THREE.Mesh(new THREE.SphereGeometry(cabR,8,8), piel);
+    cab.position.set(0,h*0.55+cabR,0); pg.add(cab);
+    const pAlt = h*0.85;
+    const p1 = new THREE.Mesh(new THREE.CylinderGeometry(an*0.32,an*0.28,pAlt,6), piel);
+    p1.position.set(-an*0.45,-(h*0.55+pAlt*0.5),0); pg.add(p1);
+    const p2 = new THREE.Mesh(new THREE.CylinderGeometry(an*0.32,an*0.28,pAlt,6), piel);
+    p2.position.set(an*0.45,-(h*0.55+pAlt*0.5),0); pg.add(p2);
+    // Niño al lado de la persona 4
+    if (i===4) {
+      const nino = new THREE.Group();
+      const nMat = matStd(cols[(i+2)%cols.length], 0.8);
+      const nc = new THREE.Mesh(new THREE.CylinderGeometry(0.2,0.17,0.65,8), nMat);
+      nc.position.set(0,0,0); nino.add(nc);
+      const nh = new THREE.Mesh(new THREE.SphereGeometry(0.18,8,8), piel);
+      nh.position.set(0,0.55,0); nino.add(nh);
+      const np1 = new THREE.Mesh(new THREE.CylinderGeometry(0.07,0.06,0.5,6), piel);
+      np1.position.set(-0.09,-0.57,0); nino.add(np1);
+      const np2 = new THREE.Mesh(new THREE.CylinderGeometry(0.07,0.06,0.5,6), piel);
+      np2.position.set(0.09,-0.57,0); nino.add(np2);
+      nino.position.set(-0.9,-0.25,0.3);
+      pg.add(nino);
+    }
+    const profZ = (i%2)*0.5 + (i%3)*0.18;
+    pg.position.set(-6+i*1.5,-1.6+h*0.05*-1,profZ);
+    pg.rotation.y = -0.06*(i%3);
+    g.add(pg);
+  }
+  scene.add(g);
+  return g;
+}
+
+function buildCaja(scene, col) {
+  const g = new THREE.Group();
+  const bMat = matStd('#2a3533', 0.6, 0.3);
+  const edgeMat = matBasic(col, 0.7);
+  const intM = new THREE.MeshStandardMaterial({ color:hexCol('#040c0a'), side:THREE.BackSide });
+  const cuerpo = new THREE.Mesh(new THREE.BoxGeometry(5,4,4), bMat);
+  cuerpo.position.set(0,0,0); cuerpo.castShadow=true; g.add(cuerpo);
+  const interior = new THREE.Mesh(new THREE.BoxGeometry(4.6,3.6,3.6), intM);
+  interior.position.set(0,0,0); g.add(interior);
+  const eGeo = new THREE.EdgesGeometry(new THREE.BoxGeometry(5.1,4.1,4.1));
+  g.add(new THREE.LineSegments(eGeo, new THREE.LineBasicMaterial({ color:hexCol(col), opacity:0.7, transparent:true })));
+  const cruMat = matBasic(col);
+  const cv = new THREE.Mesh(new THREE.BoxGeometry(0.15,1.4,0.1), cruMat);
+  cv.position.set(0,0,2.06); g.add(cv);
+  const ch = new THREE.Mesh(new THREE.BoxGeometry(1.4,0.15,0.1), cruMat);
+  ch.position.set(0,0,2.06); g.add(ch);
+  // Tapa abierta
+  const tapa = new THREE.Mesh(new THREE.BoxGeometry(5,0.15,4), bMat);
+  tapa.position.set(0,2.3,-2.6); tapa.rotation.x=-Math.PI/3; g.add(tapa);
+  scene.add(g);
+  return g;
+}
+
+function buildMonedas(scene, n, col) {
+  const g = new THREE.Group();
+  const mat = new THREE.MeshStandardMaterial({ color:hexCol(col), metalness:0.8, roughness:0.2 });
+  for (let i=0; i<Math.min(n,5); i++) {
+    const m = new THREE.Mesh(new THREE.CylinderGeometry(0.8,0.8,0.15,16), mat);
+    m.position.set(i*1.1-n*0.55,-2.5+i*0.3,i*0.25);
+    m.rotation.x=0.2+i*0.15; m.rotation.z=i*0.08;
+    g.add(m);
+  }
+  g.position.set(-8,0,0);
+  scene.add(g);
+  return g;
+}
+
+function buildGrafico(scene, col) {
+  const g = new THREE.Group();
+  const alturas = [4.5,3.8,3.0,2.2,1.4];
+  alturas.forEach((h,i)=>{
+    const isRed = i>1;
+    const bMat = matStd(isRed?col:'#444444', 0.6);
+    if (isRed) bMat.emissive=hexCol(col); bMat.emissiveIntensity=isRed?0.3:0;
+    const bar = new THREE.Mesh(new THREE.BoxGeometry(0.9,h,0.9), bMat);
+    bar.position.set(-4+i*2,h/2-3,0); bar.castShadow=true; g.add(bar);
+  });
+  // Flecha hacia abajo
+  const fMat = matStd(col, 0.4, 0.2);
+  const fBody = new THREE.Mesh(new THREE.BoxGeometry(0.3,3,0.3), fMat);
+  fBody.position.set(5.5,-0.5,0); g.add(fBody);
+  const fHead = new THREE.Mesh(new THREE.ConeGeometry(0.6,1,4), fMat);
+  fHead.position.set(5.5,-2.5,0); fHead.rotation.z=Math.PI; g.add(fHead);
+  scene.add(g);
+  return g;
+}
+
+function buildEdificio(scene, col) {
+  const g = new THREE.Group();
+  const eMat = matStd(col, 0.9);
+  const eRoto = matStd('#1a1a1a', 1);
+  const edif = new THREE.Mesh(new THREE.BoxGeometry(4,8,3), eMat);
+  edif.position.set(0,1,0); edif.castShadow=true; g.add(edif);
+  const roto = new THREE.Mesh(new THREE.BoxGeometry(4,3,3), eRoto);
+  roto.position.set(0,6.5,0); roto.rotation.z=0.3; g.add(roto);
+  // Ventanas
+  const vMat = new THREE.MeshBasicMaterial({ color:hexCol('#ffe8a0'), transparent:true, opacity:0.6 });
+  const vOff = [[-1,2],[1,2],[-1,0],[1,0],[-1,-2]];
+  vOff.forEach(([wx,wy])=>{
+    const v = new THREE.Mesh(new THREE.BoxGeometry(0.6,0.8,0.1), vMat);
+    v.position.set(wx,wy,1.56); g.add(v);
+  });
+  // Escombros
+  [[-2,-2.5,1],[2,-2.5,-1],[-1,-2.5,-1],[3,-2.5,0]].forEach(([x,y,z])=>{
+    const e = new THREE.Mesh(new THREE.BoxGeometry(0.8+random(`esc-w-${x}-${z}`)*0.4,0.5,0.8), eRoto);
+    e.position.set(x,y,z); e.rotation.y=random(`esc-r-${x}-${z}`)*Math.PI; g.add(e);
+  });
+  scene.add(g);
+  return g;
+}
+
+function buildLlamas(scene, n, col) {
+  const g = new THREE.Group();
+  for (let i=0; i<Math.min(n,5); i++) {
+    const lMat = new THREE.MeshStandardMaterial({
+      color: hexCol(i%2===0?'#EA0A0A':C.naranja),
+      emissive: hexCol(i%2===0?'#880000':'#883300'),
+      emissiveIntensity:1, transparent:true, opacity:0.85
+    });
+    const ll = new THREE.Mesh(new THREE.ConeGeometry(0.4+i*0.1,1.5+i*0.3,6), lMat);
+    ll.position.set(i*1.4-n*0.7,-2+0.75+i*0.15,i*0.2); g.add(ll);
+  }
+  g.position.set(-8,0,0);
+  scene.add(g);
+  return g;
+}
 
 // ─── CATÁLOGO DE MÓDULOS ──────────────────────────────────────────────────
 const MODULOS = {
@@ -498,13 +688,13 @@ function useEscena3D(datos, acento) {
     // Luces
     // Three >= r155 usa luces físicas: con decay 2 la luz cae con el cuadrado de la distancia
     // y la escena queda negra. decay 0 reproduce el comportamiento del prototipo (r128).
-    scene.add(new THREE.AmbientLight(0xffffff, 0.12));
-    scene.add(new THREE.HemisphereLight(atmCfg.luz2.col, atmCfg.suelo, 0.4));
-    const dir = new THREE.DirectionalLight(atmCfg.luz1.col, 0.7);
+    scene.add(new THREE.AmbientLight(0xffffff, 0.35));
+    scene.add(new THREE.HemisphereLight(atmCfg.luz2.col, atmCfg.suelo, 0.9));
+    const dir = new THREE.DirectionalLight(atmCfg.luz1.col, 1.2);
     dir.position.set(...atmCfg.luz1.pos); scene.add(dir);
-    const pL1 = new THREE.PointLight(atmCfg.luz1.col, atmCfg.luz1.int * 0.4, 0, 0);
+    const pL1 = new THREE.PointLight(atmCfg.luz1.col, atmCfg.luz1.int, 0, 0);
     pL1.position.set(...atmCfg.luz1.pos); pL1.castShadow=true; scene.add(pL1);
-    const pL2 = new THREE.PointLight(atmCfg.luz2.col, atmCfg.luz2.int * 0.4, 0, 0);
+    const pL2 = new THREE.PointLight(atmCfg.luz2.col, atmCfg.luz2.int, 0, 0);
     pL2.position.set(...atmCfg.luz2.pos); scene.add(pL2);
 
     // Suelo
@@ -521,11 +711,13 @@ function useEscena3D(datos, acento) {
     const op = datos.objeto_principal;
     const os = datos.objeto_secundario;
 
-    if(op && MODULOS[op.tipo]) {
+    if (op && MODULOS[op.tipo]) {
       obj1 = MODULOS[op.tipo](scene, op.color||acento, op.x||0, op.y||0, op.z||0);
+    } else if (op && op.tipo === 'camion') {
+      obj1 = buildCamion(scene, op.color||acento);
     }
-    if(os && MODULOS[os.tipo]) {
-      const ox = os.tipo==='multitud'||os.tipo==='manifestantes' ? -8 : (os.x||-8);
+    if (os && MODULOS[os.tipo]) {
+      const ox = ['multitud','manifestantes','personas'].includes(os.tipo) ? -8 : (os.x||-8);
       obj2 = MODULOS[os.tipo](scene, os.color||acento, ox, os.y||0, os.z||0);
     }
 
