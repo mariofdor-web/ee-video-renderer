@@ -91,6 +91,15 @@ function camaraLook(encDef, f, durFrames) {
   return { x: lx + drift, y: ly + drift * 0.3, z: lz };
 }
 
+// ─── Utils Three.js ───────────────────────────────────────────────────────
+const hexCol = (h) => {
+  const s = String(h||'#888888').replace('#','');
+  const v = s.padEnd(6,'0').slice(0,6);
+  return new THREE.Color(parseInt(v.slice(0,2),16)/255, parseInt(v.slice(2,4),16)/255, parseInt(v.slice(4,6),16)/255);
+};
+const matStd   = (col, rough=0.7, metal=0) => new THREE.MeshStandardMaterial({ color: hexCol(col), roughness: rough, metalness: metal });
+const matBasic = (col, op=1) => new THREE.MeshBasicMaterial({ color: hexCol(col), transparent: op<1, opacity: op });
+
 // ─── CATÁLOGO DE MÓDULOS ──────────────────────────────────────────────────
 const MODULOS = {
 
