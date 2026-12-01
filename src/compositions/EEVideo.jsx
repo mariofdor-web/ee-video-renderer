@@ -24,44 +24,45 @@ const easesFn = {
 
 // ─── Atmósferas ───────────────────────────────────────────────────────────
 const ATMOSFERAS = {
-  // Bogotá atardecer: cielo naranja-rosa, asfalto gris oscuro
-  atardecer: { fondo: 0xd4601a, niebla: 0x8a3a0a, luz1: { col: 0xFE883C, int: 3,   pos: [-10,10,-10] }, luz2: { col: 0xf08a5d, int: 1.2, pos: [8,3,8]  }, suelo: 0x2a2a2a, cielo1: 0xf4722a, cielo2: 0x8a2a60 },
-  // Bogotá noche: cielo azul muy oscuro, asfalto mojado casi negro
-  noche:     { fondo: 0x05080f, niebla: 0x080c18, luz1: { col: 0x3a5090, int: 2,   pos: [-8, 8,-12] }, luz2: { col: 0xc8d8f0, int: 0.6, pos: [6,2,6]  }, suelo: 0x111418, cielo1: 0x05080f, cielo2: 0x0a1428 },
-  // Bogotá tormenta: cielo gris plomo, asfalto mojado con reflejo
-  tormenta:  { fondo: 0x3a3f45, niebla: 0x2a2f35, luz1: { col: 0x8090a0, int: 2,   pos: [-6,10,-8]  }, luz2: { col: 0xc0d0e0, int: 0.8, pos: [10,2,4] }, suelo: 0x1a2025, cielo1: 0x3a3f45, cielo2: 0x252a2f },
-  // Neon: ciudad de noche con luces de neón
-  neon:      { fondo: 0x020808, niebla: 0x061d1a, luz1: { col: 0xB8F259, int: 2.5, pos: [0, 8, 0]   }, luz2: { col: 0x3affaa, int: 1.2, pos: [8,2,8]  }, suelo: 0x0a1410, cielo1: 0x020808, cielo2: 0x040f0a },
-  // Bogotá mediodía: cielo azul claro, asfalto gris caliente
-  mediodia:  { fondo: 0x6aacdc, niebla: 0x9ac8e8, luz1: { col: 0xffffff, int: 4,   pos: [0,20, 0]   }, luz2: { col: 0xd4a040, int: 1,   pos: [-8,4,8] }, suelo: 0x454545, cielo1: 0x6aacdc, cielo2: 0x4a8cc0 },
+  // Atardecer: naranja cálido y luminoso
+  atardecer: { fondo: 0xe8742a, niebla: 0xc05818, luz1: { col: 0xffaa44, int: 3,   pos: [-10,10,-10] }, luz2: { col: 0xff8844, int: 1.5, pos: [8,3,8]  }, suelo: 0x555555, cielo1: 0xf4822a, cielo2: 0xc04880 },
+  // Noche: azul medio — no muy oscuro
+  noche:     { fondo: 0x1a2a4a, niebla: 0x0f1a30, luz1: { col: 0x6688cc, int: 2.5, pos: [-8, 8,-12] }, luz2: { col: 0xaaccff, int: 1,   pos: [6,2,6]  }, suelo: 0x2a2a3a, cielo1: 0x1a2a4a, cielo2: 0x0f1a38 },
+  // Tormenta: gris azulado con suficiente luminosidad
+  tormenta:  { fondo: 0x5a6a7a, niebla: 0x48585a, luz1: { col: 0xaabbcc, int: 2.5, pos: [-6,10,-8]  }, luz2: { col: 0xddeeff, int: 1.2, pos: [10,2,4] }, suelo: 0x3a4050, cielo1: 0x5a6a7a, cielo2: 0x3a4a58 },
+  // Neon: azul-verde vibrante, no negro
+  neon:      { fondo: 0x0a2a1a, niebla: 0x0a2010, luz1: { col: 0x44ff88, int: 3,   pos: [0, 8, 0]   }, luz2: { col: 0x22ffaa, int: 1.5, pos: [8,2,8]  }, suelo: 0x102010, cielo1: 0x0a2a1a, cielo2: 0x051510 },
+  // Mediodía: celeste brillante
+  mediodia:  { fondo: 0x5ab8e8, niebla: 0x80cce8, luz1: { col: 0xffffff, int: 4,   pos: [0,20, 0]   }, luz2: { col: 0xffdd88, int: 1.5, pos: [-8,4,8] }, suelo: 0x686868, cielo1: 0x5ab8e8, cielo2: 0x3a9ad0 },
 };
 
 // ─── Encuadres específicos por escena ─────────────────────────────────────
 // Encuadres más cerca — objetos deben llenar el plano
+// Encuadres sin primerísimos planos — mínimo z:8 para que nada quede cortado
 const ENCUADRES_POR_ESCENA = [
-  // Escena 0
+  // Escena 0: protagonista centrado
   [
-    { p:[0,2,12],   l:[0,0,0],    ease:'suave'  },
-    { p:[-4,0,6],   l:[-2,0,0],   ease:'golpe'  },
-    { p:[4,1,8],    l:[0,0,0],    ease:'lineal' },
+    { p:[0,3,14],   l:[0,0,0],    ease:'suave'  }, // general
+    { p:[-5,1,10],  l:[-1,0,0],   ease:'golpe'  }, // lateral izq
+    { p:[5,2,11],   l:[0,0,0],    ease:'lineal' }, // lateral der
   ],
   // Escena 1
   [
-    { p:[0,2,12],   l:[0,0,0],    ease:'suave'  },
-    { p:[0,6,2],    l:[0,0,0],    ease:'suave'  },
-    { p:[-6,0,5],   l:[-4,-1,0],  ease:'golpe'  },
+    { p:[0,3,14],   l:[0,0,0],    ease:'suave'  }, // general
+    { p:[0,8,8],    l:[0,0,0],    ease:'suave'  }, // aérea suave
+    { p:[-5,1,10],  l:[-2,-1,0],  ease:'golpe'  }, // lateral bajo
   ],
   // Escena 2
   [
-    { p:[0,2,12],   l:[0,0,0],    ease:'golpe'  },
-    { p:[4,0,5],    l:[3,-1,0],   ease:'lineal' },
-    { p:[3,2,5],    l:[3,-1,0],   ease:'golpe'  },
+    { p:[0,3,14],   l:[0,0,0],    ease:'golpe'  }, // general
+    { p:[5,1,10],   l:[2,-1,0],   ease:'lineal' }, // lateral der bajo
+    { p:[-4,4,10],  l:[0,0,0],    ease:'golpe'  }, // diagonal alto
   ],
   // Escena 3
   [
-    { p:[0,3,14],   l:[0,1,0],    ease:'suave'  },
-    { p:[0,10,4],   l:[0,0,0],    ease:'suave'  },
-    { p:[-5,0,5],   l:[-4,-1,0],  ease:'golpe'  },
+    { p:[0,3,16],   l:[0,1,0],    ease:'suave'  }, // general más lejos
+    { p:[0,10,8],   l:[0,0,0],    ease:'suave'  }, // aérea
+    { p:[-5,1,10],  l:[-2,-1,0],  ease:'golpe'  }, // lateral
   ],
 ];
 
@@ -363,25 +364,48 @@ const MODULOS = {
     g.position.set(-4,0,0); sc.add(g); return g;
   },
 
-  grafico_barras: (sc, col='#B8F259') => {
+  grafico_barras: (sc, col='#44aaff') => {
     const g=new THREE.Group();
-    const vals=[4.5,3.8,3.0,2.2,1.4];
+    const vals=[2.8,4.2,3.5,5.1,4.8];
+    const cols2=['#44aaff','#55bbff','#66ccff','#77ddff','#88eeff'];
     vals.forEach((h,i)=>{
-      const isRed=i>1, bMat=matStd(isRed?'#EA0A0A':'#444444',0.6);
-      if(isRed){bMat.emissive=hexCol('#EA0A0A');bMat.emissiveIntensity=0.3;}
-      const bar=new THREE.Mesh(new THREE.BoxGeometry(0.9,h,0.9),bMat);
-      bar.position.set(-4+i*2,h/2-3,0); g.add(bar);
+      const c=cols2[i]||col;
+      const bMat=matStd(c,0.4,0.1);
+      bMat.emissive=hexCol(c); bMat.emissiveIntensity=0.2;
+      const bar=new THREE.Mesh(new THREE.BoxGeometry(1.1,h,0.8),bMat);
+      bar.position.set(-5+i*2.5,h/2-3,0); bar.castShadow=true; g.add(bar);
+      const top=new THREE.Mesh(new THREE.BoxGeometry(1.1,0.15,0.8),matStd('#ffffff',0.2,0.5));
+      top.position.set(-5+i*2.5,h-3,0); g.add(top);
     });
+    const eje=new THREE.Mesh(new THREE.BoxGeometry(13,0.1,0.5),matStd('#888888',0.6));
+    eje.position.set(0,-3,0); g.add(eje);
+    const ejeV=new THREE.Mesh(new THREE.BoxGeometry(0.1,8,0.5),matStd('#888888',0.6));
+    ejeV.position.set(-6.5,1,0); g.add(ejeV);
     sc.add(g); return g;
   },
 
-  grafico_caida: (sc, col='#EA0A0A') => {
+  grafico_caida: (sc, col='#ff4444') => {
     const g=new THREE.Group();
-    const vals=[4.5,3.8,3.0,2.2,1.4];
-    vals.forEach((h,i)=>{ const bar=new THREE.Mesh(new THREE.BoxGeometry(0.9,h,0.9),matStd(i<2?'#444':col,0.6)); bar.position.set(-4+i*2,h/2-3,0); g.add(bar); });
-    const fMat=matStd(col,0.4,0.2);
-    const fBody=new THREE.Mesh(new THREE.BoxGeometry(0.3,3,0.3),fMat); fBody.position.set(5.5,-0.5,0); g.add(fBody);
-    const fHead=new THREE.Mesh(new THREE.ConeGeometry(0.6,1,4),fMat); fHead.position.set(5.5,-2.5,0); fHead.rotation.z=Math.PI; g.add(fHead);
+    const vals=[5.2,4.4,3.3,2.1,1.0];
+    const gradCols=['#44aa88','#88aa44','#ccaa00','#ff6600','#ff2200'];
+    vals.forEach((h,i)=>{
+      const c=gradCols[i];
+      const bMat=matStd(c,0.4,0.1);
+      bMat.emissive=hexCol(c); bMat.emissiveIntensity=0.25;
+      const bar=new THREE.Mesh(new THREE.BoxGeometry(1.2,h,0.9),bMat);
+      bar.position.set(-5+i*2.5,h/2-3,0); bar.castShadow=true; g.add(bar);
+      const top=new THREE.Mesh(new THREE.BoxGeometry(1.2,0.15,0.9),matStd('#ffffff',0.2,0.5));
+      top.position.set(-5+i*2.5,h-3,0); g.add(top);
+    });
+    const eje=new THREE.Mesh(new THREE.BoxGeometry(14,0.1,0.5),matStd('#888888',0.6));
+    eje.position.set(0,-3,0); g.add(eje);
+    const fMat=new THREE.MeshStandardMaterial({color:hexCol(col),emissive:hexCol(col),emissiveIntensity:0.4});
+    const fBody=new THREE.Mesh(new THREE.BoxGeometry(0.5,4,0.5),fMat);
+    fBody.position.set(7,0,0); g.add(fBody);
+    const fHead=new THREE.Mesh(new THREE.ConeGeometry(1,1.5,4),fMat);
+    fHead.position.set(7,-3,0); fHead.rotation.z=Math.PI; g.add(fHead);
+    const pts=[new THREE.Vector3(-5.5,2.2,0.5),new THREE.Vector3(-3,1.4,0.5),new THREE.Vector3(-0.5,0.3,0.5),new THREE.Vector3(2,-0.9,0.5),new THREE.Vector3(4.5,-2.0,0.5)];
+    g.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),new THREE.LineBasicMaterial({color:hexCol('#ffcc00')})));
     sc.add(g); return g;
   },
 
@@ -469,7 +493,7 @@ const MODULOS = {
   },
 
   // ── NATURALEZA Y CLIMA ────────────────────────────────────────────────
-  sol: (sc) => {
+  sol: (sc, col='#fbc27a') => {
     const g=new THREE.Group();
     const solM=new THREE.Mesh(new THREE.SphereGeometry(2.5,16,16),matBasic('#fbc27a'));
     const halo=new THREE.Mesh(new THREE.SphereGeometry(4,16,16),new THREE.MeshBasicMaterial({color:hexCol('#f08a5d'),transparent:true,opacity:0.15,side:THREE.BackSide}));
@@ -491,7 +515,7 @@ const MODULOS = {
     sc.add(g); return g;
   },
 
-  lluvia: (sc) => {
+  lluvia: (sc, col='#8ab4d4') => {
     const g=new THREE.Group();
     const mat=new THREE.LineBasicMaterial({color:0x8ab4d4,opacity:0.6,transparent:true});
     for(let i=0;i<30;i++){
@@ -501,7 +525,7 @@ const MODULOS = {
     sc.add(g); return g;
   },
 
-  granizo: (sc) => {
+  granizo: (sc, col='#ddeeff', n=15) => {
     const g=new THREE.Group();
     const mat=matBasic('#ddeeff',0.9);
     for(let i=0;i<20;i++){
@@ -540,7 +564,7 @@ const MODULOS = {
     sc.add(g); return g;
   },
 
-  rio: (sc) => {
+  rio: (sc, col='#1a4a7a') => {
     const g=new THREE.Group();
     const mat=new THREE.MeshStandardMaterial({color:hexCol('#1a4a7a'),roughness:0.1,metalness:0.3,transparent:true,opacity:0.8});
     const rio=new THREE.Mesh(new THREE.PlaneGeometry(30,4),mat); rio.rotation.x=-Math.PI/2; rio.position.y=-2.9; rio.rotation.z=0.3; g.add(rio);
@@ -612,7 +636,7 @@ const MODULOS = {
     sc.add(g); return g;
   },
 
-  termometro: (sc, temp=25, col='#FE883C') => {
+  termometro: (sc, col='#FE883C', temp=25) => {
     const g=new THREE.Group();
     const tubeMat=matStd('#dddddd',0.3,0.5), mercMat=matBasic(col);
     const tube=new THREE.Mesh(new THREE.CylinderGeometry(0.2,0.2,5,12),tubeMat); tube.position.y=2.5; g.add(tube);
@@ -801,7 +825,8 @@ const POSICIONES_JERARQUIA = {
 };
 
 // Módulos que usan cantidad como tercer arg
-const MODULOS_CANTIDAD = new Set(['multitud','manifestantes','monedas','billetes','llamas','nube','granizo','lluvia']);
+// Módulos donde el tercer parámetro es cantidad (n), no coordenada
+const MODULOS_CANTIDAD = new Set(['multitud','manifestantes','monedas','billetes','llamas','nube','granizo']);
 
 function instanciarObjeto(defObj, scene, acento) {
   if (!defObj || !MODULOS[defObj.tipo]) return null;
@@ -865,38 +890,65 @@ function useEscena3D(datos, acento) {
 }
 
 // ─── Movimientos por tipo ─────────────────────────────────────────────────
-function aplicarMovimiento(obj, movimiento, f, idx) {
-  if (!obj || !movimiento) {
-    // Flotado sutil para todos los objetos sin movimiento asignado
-    obj.position.y += Math.sin(f * 0.04 + idx * 0.8) * 0.002;
+// Posiciones base por objeto — se guardan en la primera llamada
+const _posBase = new Map();
+
+function aplicarMovimiento(obj, movimiento, f, idx, objKey) {
+  if (!obj) return;
+
+  // Guardar posición base la primera vez (frame 0 o primera vez que aparece)
+  if (!_posBase.has(objKey)) {
+    _posBase.set(objKey, { x: obj.position.x, y: obj.position.y, z: obj.position.z, sc: obj.scale.x });
+  }
+  const base = _posBase.get(objKey);
+
+  if (!movimiento) {
+    // Flotado sutil determinista por frame — sin acumulación
+    obj.position.y = base.y + Math.sin(f * 0.04 + idx * 0.8) * 0.08;
     return;
   }
+
   switch(movimiento) {
-    case 'caer':
-      // Caída cíclica — el objeto baja y reaparece arriba
-      obj.position.y = ((obj.position.y - 0.08 * 0.5 + 15) % 15) - 3;
+    case 'caer': {
+      // Posición calculada desde f — cíclica y fluida
+      const rango = 18;
+      const velocidad = 0.06;
+      const offset = idx * (rango / 3);
+      obj.position.y = base.y + rango/2 - ((f * velocidad + offset) % rango);
       break;
-    case 'pasar':
-      // Cruza de derecha a izquierda y vuelve
-      obj.position.x = ((obj.position.x - 0.12 * 0.5 + 25) % 25) - 12;
+    }
+    case 'pasar': {
+      // Cruza de derecha a izquierda suavemente
+      const ancho = 24;
+      const vel = 0.08;
+      const off = idx * (ancho / 3);
+      obj.position.x = base.x + ancho/2 - ((f * vel + off) % ancho);
       break;
-    case 'caminar':
-      obj.position.x = ((obj.position.x - 0.05 * 0.5 + 20) % 20) - 10;
-      obj.position.y += Math.sin(f * 0.3 + idx) * 0.003;
+    }
+    case 'caminar': {
+      const ancho = 20;
+      const vel = 0.04;
+      const off = idx * (ancho / 4);
+      obj.position.x = base.x + ancho/2 - ((f * vel + off) % ancho);
+      // Leve oscilación vertical al caminar
+      obj.position.y = base.y + Math.sin(f * 0.25 + idx) * 0.05;
       break;
+    }
     case 'flotar':
-      obj.position.y += Math.sin(f * 0.035 + idx * 1.2) * 0.003;
-      obj.position.x += Math.cos(f * 0.025 + idx) * 0.002;
+      obj.position.y = base.y + Math.sin(f * 0.035 + idx * 1.2) * 0.25;
+      obj.position.x = base.x + Math.cos(f * 0.025 + idx) * 0.15;
       break;
-    case 'pulso':
-      obj.scale.setScalar(obj.scale.x * (1 + Math.sin(f * 0.15 + idx) * 0.004));
+    case 'pulso': {
+      const sc = base.sc * (1 + Math.sin(f * 0.12 + idx) * 0.06);
+      obj.scale.setScalar(sc);
       break;
+    }
     case 'ondear':
-      obj.rotation.z = Math.sin(f * 0.08 + idx) * 0.06;
-      obj.position.y += Math.sin(f * 0.06 + idx) * 0.002;
+      obj.rotation.z = Math.sin(f * 0.08 + idx) * 0.08;
+      obj.position.y = base.y + Math.sin(f * 0.06 + idx) * 0.12;
       break;
     default:
-      obj.position.y += Math.sin(f * 0.04 + idx * 0.8) * 0.002;
+      obj.position.y = base.y + Math.sin(f * 0.04 + idx * 0.8) * 0.08;
   }
 }
 
@@ -926,9 +978,9 @@ const EscenaThree = ({ datos, encuadreIdx, f, fps, dur }) => {
   // Sol pulsando
   if (sol) sol.scale.setScalar(1+Math.sin(f*0.05)*0.03);
 
-  // Movimientos por objeto según tipo asignado
+  // Movimientos por objeto según tipo asignado — deterministas por frame
   objInstanciados.forEach((o, idx) => {
-    if (o && o.mesh) aplicarMovimiento(o.mesh, o.movimiento, f, idx);
+    if (o && o.mesh) aplicarMovimiento(o.mesh, o.movimiento, f, idx, `${datos._idx}-${idx}`);
   });
 
   // Actualizar cámara directamente en la escena Three.js
