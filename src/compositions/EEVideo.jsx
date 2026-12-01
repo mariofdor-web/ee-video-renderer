@@ -378,6 +378,26 @@ function useEscena3D(datos, acento) {
   }, [datos._idx, datos.atmosfera, datos.objeto_principal?.tipo, datos.objeto_secundario?.tipo]);
 }
 
+// ─── Componente interno que actualiza cámara cada frame ──────────────────
+const CamaraControl = ({ camPos, camLook, scene, pL1, particulas, obj1, sol, atmKey }) => {
+  // En Remotion con ThreeCanvas, useCurrentFrame() aquí da el frame actual
+  // y el componente se re-renderiza por frame — actualizamos la cámara directamente
+  return (
+    <>
+      <primitive object={scene}/>
+      <perspectiveCamera
+        fov={55} near={0.1} far={200}
+        position={[camPos.x, camPos.y, camPos.z]}
+        onUpdate={(cam) => {
+          cam.lookAt(camLook.x, camLook.y, camLook.z);
+          cam.updateProjectionMatrix();
+        }}
+        makeDefault
+      />
+    </>
+  );
+};
+
 // ─── Componente de una escena completa ───────────────────────────────────
 const EscenaThree = ({ datos, encuadreIdx, f, fps, dur }) => {
   const { width, height } = useVideoConfig();
@@ -400,7 +420,6 @@ const EscenaThree = ({ datos, encuadreIdx, f, fps, dur }) => {
   particulas.geo.attributes.position.needsUpdate=true;
 
   // Latido de la luz
-  const fps30 = fps || 30;
   pL1.intensity = (ATMOSFERAS[datos.atmosfera||'atardecer'].luz1.int) * (1+Math.sin(f*0.08)*0.15);
 
   // Sol pulsando
@@ -412,12 +431,21 @@ const EscenaThree = ({ datos, encuadreIdx, f, fps, dur }) => {
     obj1.rotation.y = Math.sin(f*0.015)*0.04;
   }
 
+  // Actualizar cámara directamente en la escena Three.js
+  // En render headless onCreated solo se llama una vez, así que
+  // mutamos la cámara de la escena directamente cada frame
+  const camRef = useMemo(() => {
+    const cam = new THREE.PerspectiveCamera(55, width/height, 0.1, 200);
+    return cam;
+  }, []);
+  
+  camRef.position.set(camPos.x, camPos.y, camPos.z);
+  camRef.lookAt(camLook.x, camLook.y, camLook.z);
+  camRef.updateProjectionMatrix();
+
   return (
     <ThreeCanvas width={width} height={height} style={{position:'absolute',left:0,top:0}}
-      camera={{ fov:55, near:0.1, far:200, position:[camPos.x, camPos.y, camPos.z] }}
-      onCreated={({camera}) => {
-        camera.lookAt(camLook.x, camLook.y, camLook.z);
-      }}
+      camera={camRef}
     >
       <primitive object={scene}/>
     </ThreeCanvas>
