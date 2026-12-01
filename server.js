@@ -27,10 +27,26 @@ const r2 = new S3Client({
 const BUCKET = 'ee-videos-audio';
 const R2_PUBLICO = 'https://pub-23f19a61958d4d0f9b21dfbf21caf071.r2.dev';
 
-// Railway no tiene GPU: swangle dibuja WebGL/Three.js por software.
+// Railway no tiene GPU. SwiftShader sobre ANGLE da WebGL2 por software sin GPU.
+// --use-gl=angle --use-angle=swiftshader --enable-unsafe-swiftshader habilitan
+// WebGL en Chromium headless aunque no haya driver de GPU.
 const CHROMIUM = {
   browserExecutable: '/usr/bin/chromium',
-  chromiumOptions: { gl: 'angle' },
+  chromiumOptions: {
+    gl: 'swangle',
+    ignoreCertificateErrors: false,
+    disableWebSecurity: false,
+    headless: true,
+  },
+  puppeteerArgs: [
+    '--use-gl=angle',
+    '--use-angle=swiftshader',
+    '--enable-unsafe-swiftshader',
+    '--ignore-gpu-blocklist',
+    '--disable-gpu-sandbox',
+    '--no-sandbox',
+    '--disable-dev-shm-usage',
+  ],
 };
 
 // ── Estado en memoria de los jobs ──────────────────────────────────────────────
