@@ -15,19 +15,12 @@ const EO = (e) => ({ ...CL, easing: e });
 
 const LOGO_B64 = 'PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4NCjxzdmcgdmVyc2lvbj0iMS4xIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0NCA0NC4xIj4NCjxwYXRoIGZpbGw9IiMxNDE0MTQiIGQ9Ik0yMC4zLDQzLjhjMCwwLjItMC4xLDAuMy0wLjQsMC4zSDAuNEMwLjEsNDQuMSwwLDQ0LDAsNDMuOGMwLTAuMiwwLjEtMC4yLDAuNC0wLjJoMS44YzAuMywwLDAuNS0wLjcsMC41LTJWMTEuN2MwLTEuMy0wLjItMi0wLjUtMkgwLjRDMC4xLDkuNywwLDkuNywwLDkuNWMwLTAuMiwwLjEtMC4zLDAuNC0wLjNoMThjMC4zLDAsMC40LDAuMSwwLjQsMC4zdjEwLjZjMCwwLjMtMC4xLDAuNC0wLjQsMC40Yy0wLjIsMC0wLjMtMC4xLTAuMy0wLjR2LTAuN2MwLjEtMi4zLTAuNS00LjUtMS41LTYuNWMtMC45LTEuOS0yLjktMy4xLTUtMy4xSDguNEM4LjEsOS44LDgsOS45LDgsMTB2MTUuM2MwLDAuMiwwLjEsMC4yLDAuNCwwLjJoMS43YzEuMSwwLDIuMi0wLjYsMi44LTEuNmMwLjgtMSwxLjItMi4zLDEuMS0zLjZ2LTAuNWMwLTAuMiwwLjEtMC40LDAuMy0wLjRjMC4yLDAsMC4zLDAuMSwwLjMsMC40djExLjljMCwwLjMtMC4xLDAuNC0wLjMsMC40Yy0wLjIsMC0wLjQtMC4xLTAuNC0wLjN2LTAuNmMwLTEuMy0wLjQtMi42LTEuMS0zLjdjLTAuNi0xLTEuNi0xLjYtMi44LTEuNkg4LjRjLTAuMywwLTAuNSwwLjEtMC41LDAuM3YxNi45YzAsMC4yLDAuMSwwLjIsMC40LDAuMmgyLjljMi44LDAuMSw1LjUtMS40LDYuOC00YzEtMS45LDEuNi00LDEuNS02LjF2LTAuNmMwLTAuMywwLjEtMC40LDAuNC0wLjRzMC40LDAuMSwwLjQsMC40TDIwLjMsNDMuOHoiLz4NCjxwYXRoIGZpbGw9IiMxNDE0MTQiIGQ9Ik00NCw0My44YzAsMC4yLTAuMSwwLjMtMC40LDAuM0gyNGMtMC4zLDAtMC40LTAuMS0wLjQtMC4zYzAtMC4yLDAuMS0wLjIsMC40LTAuMmgxLjhjMC4zLDAsMC41LTAuNywwLjUtMlYxMS43YzAtMS4zLTAuMi0yLTAuNS0ySDI0Yy0wLjMsMC0wLjQtMC4xLTAuNC0wLjJjMC0wLjIsMC4xLTAuMywwLjQtMC4zaDE4YzAuMywwLDAuNCwwLjEsMC40LDAuM3YxMC42YzAsMC4zLTAuMSwwLjQtMC40LDAuNGMtMC4yLDAtMC4zLTAuMS0wLjMtMC40di0wLjdjMC4xLTIuMy0wLjUtNC41LTEuNS02LjVjLTAuOS0xLjktMi45LTMuMS01LTMuMWgtMy4xYy0wLjMsMC0wLjUsMC4xLTAuNSwwLjJ2MTUuM2MwLDAuMiwwLjEsMC4yLDAuNCwwLjJoMS43YzEuMSwwLDIuMi0wLjYsMi44LTEuNmMwLjgtMSwxLjItMi4zLDEuMS0zLjZ2LTAuNWMwLTAuMiwwLjEtMC40LDAuMy0wLjRjMC4yLDAsMC4zLDAuMSwwLjMsMC40djExLjljMCwwLjMtMC4xLDAuNC0wLjMsMC40Yy0wLjIsMC0wLjQtMC4xLTAuNC0wLjN2LTAuNmMwLTEuMy0wLjQtMi42LTEuMS0zLjdjLTAuNi0xLTEuNi0xLjYtMi44LTEuNmgtMS43Yy0wLjMsMC0wLjUsMC4xLTAuNSwwLjN2MTYuOWMwLDAuMiwwLjEsMC4yLDAuNCwwLjJoMi45YzIuOCwwLjEsNS41LTEuNCw2LjgtNGMxLTEuOSwxLjYtNCwxLjUtNi4xdi0wLjZjMC0wLjMsMC4xLTAuNCwwLjQtMC40czAuNCwwLjEsMC40LDAuNEw0NCw0My44eiIvPg0KPHJlY3QgZmlsbD0iI0VBMEEwQSIgd2lkdGg9IjQ0IiBoZWlnaHQ9IjUuNiIvPg0KPC9zdmc+DQo=';
 
-// ─── Utils ────────────────────────────────────────────────────────────────
+// ─── Ease functions ───────────────────────────────────────────────────────
 const easesFn = {
   suave:  (t) => t < 0.5 ? 2*t*t : -1+(4-2*t)*t,
   golpe:  (t) => 1 - Math.pow(1-t, 4),
   lineal: (t) => t,
 };
-const hexCol = (h) => {
-  const s = String(h||'#888888').replace('#','');
-  const v = s.padEnd(6,'0').slice(0,6);
-  return new THREE.Color(parseInt(v.slice(0,2),16)/255, parseInt(v.slice(2,4),16)/255, parseInt(v.slice(4,6),16)/255);
-};
-const matStd  = (col, rough=0.7, metal=0) => new THREE.MeshStandardMaterial({ color: hexCol(col), roughness: rough, metalness: metal });
-const matBasic = (col, op=1) => new THREE.MeshBasicMaterial({ color: hexCol(col), transparent: op<1, opacity: op });
 
 // ─── Atmósferas ───────────────────────────────────────────────────────────
 const ATMOSFERAS = {
@@ -38,28 +31,64 @@ const ATMOSFERAS = {
   mediodia:  { fondo: 0xc8dff0, niebla: 0xf0e8d8, luz1: { col: 0xffffff, int: 4,   pos: [0,20, 0]   }, luz2: { col: 0xd4a040, int: 1,   pos: [-8,4,8] }, suelo: 0xb88040 },
 };
 
-// ─── Encuadres por escena ─────────────────────────────────────────────────
+// ─── Encuadres específicos por escena ─────────────────────────────────────
 const ENCUADRES_POR_ESCENA = [
-  [ { p:[0,4,20],   l:[0,0,0],     ease:'suave'  }, { p:[-7,-1,8],  l:[-8,-1.5,0], ease:'golpe'  }, { p:[-14,1,-3], l:[2,1,-40],   ease:'lineal' } ],
-  [ { p:[0,3,16],   l:[0,0,0],     ease:'suave'  }, { p:[0,10,1],   l:[0,0,0],     ease:'suave'  }, { p:[-10,0,6],  l:[-8,-2.5,0], ease:'golpe'  } ],
-  [ { p:[0,4,20],   l:[0,0,0],     ease:'golpe'  }, { p:[6,-1,7],   l:[5,-1,0],    ease:'lineal' }, { p:[5,3,6],    l:[5.5,-1,0],  ease:'golpe'  } ],
-  [ { p:[0,4,22],   l:[0,2,0],     ease:'suave'  }, { p:[0,18,6],   l:[0,0,0],     ease:'suave'  }, { p:[-9,-1,5],  l:[-8,-2,0],   ease:'golpe'  } ],
+  // Escena 0: camión + personas
+  [
+    { p:[0,4,20],    l:[0,0,0],     ease:'suave'  },
+    { p:[-7,-1,8],   l:[-8,-1.5,0], ease:'golpe'  },
+    { p:[-14,1,-3],  l:[2,1,-40],   ease:'lineal' },
+  ],
+  // Escena 1: caja + monedas
+  [
+    { p:[0,3,16],    l:[0,0,0],     ease:'suave'  },
+    { p:[0,10,1],    l:[0,0,0],     ease:'suave'  },
+    { p:[-10,0,6],   l:[-8,-2.5,0], ease:'golpe'  },
+  ],
+  // Escena 2: gráfico + personas
+  [
+    { p:[0,4,20],    l:[0,0,0],     ease:'golpe'  },
+    { p:[6,-1,7],    l:[5,-1,0],    ease:'lineal' },
+    { p:[5,3,6],     l:[5.5,-1,0],  ease:'golpe'  },
+  ],
+  // Escena 3: edificio + llamas
+  [
+    { p:[0,4,22],    l:[0,2,0],     ease:'suave'  },
+    { p:[0,18,6],    l:[0,0,0],     ease:'suave'  },
+    { p:[-9,-1,5],   l:[-8,-2,0],   ease:'golpe'  },
+  ],
 ];
 
-// ─── Cámara determinista por frame ────────────────────────────────────────
+// ─── Cámara: posición en frame dado ──────────────────────────────────────
+// Traduce el movimiento perpetuo del HTML a función determinista de frame.
+// easedT: 0→1 según el ease del encuadre actual
+// drift: oscilación sinusoidal de baja frecuencia que nunca llega a cero
 function camaraPos(encDef, f, durFrames) {
   const easeFn = easesFn[encDef.ease] || easesFn.suave;
   const t = Math.min(f / Math.max(1, durFrames), 1);
   const easedT = easeFn(t);
+
+  // Posición interpolada desde el encuadre anterior (simplificado: desde detrás)
+  const px = encDef.p[0], py = encDef.p[1], pz = encDef.p[2];
+  // Drift perpetuo: movimiento residual en la dirección de llegada
+  // Se desacelera con (1 - easedT)^2 pero nunca llega a cero porque añadimos sin()
   const driftAmp = 0.18;
-  const driftFreq = 0.018;
+  const driftFreq = 0.018; // ~0.5 ciclos en 180 frames (6s)
   const drift = driftAmp * (Math.sin(f * driftFreq) + Math.sin(f * driftFreq * 0.6 + 1.2));
-  const arrivedT = Math.pow(easedT, 0.7);
-  return { x: encDef.p[0] + drift*(1-encDef.p[1]*0.01), y: encDef.p[1]+drift*0.3, z: encDef.p[2]+drift*0.5+(1-arrivedT)*8 };
+
+  // La cámara llega a destino con el ease pero sigue moviéndose
+  const arrivedT = Math.pow(easedT, 0.7); // llega más rápido pero con residual
+  return {
+    x: px + drift * (1 - py * 0.01),
+    y: py + drift * 0.3,
+    z: pz + drift * 0.5 + (1 - arrivedT) * 8,
+  };
 }
-function camaraLook(encDef, f) {
+
+function camaraLook(encDef, f, durFrames) {
+  const lx = encDef.l[0], ly = encDef.l[1], lz = encDef.l[2];
   const drift = 0.06 * Math.sin(f * 0.012 + 0.5);
-  return { x: encDef.l[0]+drift, y: encDef.l[1]+drift*0.3, z: encDef.l[2] };
+  return { x: lx + drift, y: ly + drift * 0.3, z: lz };
 }
 
 // ─── CATÁLOGO DE MÓDULOS ──────────────────────────────────────────────────
@@ -402,24 +431,25 @@ const MODULOS = {
   },
 };
 
-// ─── Fondo y elementos de escena ──────────────────────────────────────────
+
 function buildMontanias(scene, atmCfg) {
   const col = new THREE.Color(atmCfg.fondo).multiplyScalar(1.5);
   [[-22,-30,14,7],[-6,-32,18,8],[8,-34,12,5],[24,-30,16,7]].forEach(([x,z,h,r])=>{
-    const m=new THREE.Mesh(new THREE.ConeGeometry(r,h,5),new THREE.MeshStandardMaterial({color:col,roughness:1}));
+    const m = new THREE.Mesh(new THREE.ConeGeometry(r,h,5), new THREE.MeshStandardMaterial({color:col,roughness:1}));
     m.position.set(x,h/2-3,z); scene.add(m);
   });
 }
 
 function buildSol(scene, atm) {
-  if(atm==='atardecer') {
-    const sol=new THREE.Mesh(new THREE.SphereGeometry(5,16,16),matBasic('#fbc27a'));
+  if (atm==='atardecer') {
+    const sol = new THREE.Mesh(new THREE.SphereGeometry(5,16,16), matBasic('#fbc27a',1));
     sol.position.set(-10,2,-45); scene.add(sol);
-    const halo=new THREE.Mesh(new THREE.SphereGeometry(10,16,16),new THREE.MeshBasicMaterial({color:hexCol('#f08a5d'),transparent:true,opacity:0.1,side:THREE.BackSide}));
-    halo.position.copy(sol.position); scene.add(halo); return sol;
+    const halo = new THREE.Mesh(new THREE.SphereGeometry(10,16,16), new THREE.MeshBasicMaterial({color:hexCol('#f08a5d'),transparent:true,opacity:0.1,side:THREE.BackSide}));
+    halo.position.copy(sol.position); scene.add(halo);
+    return sol;
   }
-  if(atm==='noche') {
-    const luna=new THREE.Mesh(new THREE.SphereGeometry(4,16,16),matBasic('#c8d8f0',0.9));
+  if (atm==='noche') {
+    const luna = new THREE.Mesh(new THREE.SphereGeometry(4,16,16), matBasic('#c8d8f0',0.9));
     luna.position.set(12,5,-40); scene.add(luna);
   }
   return null;
@@ -428,7 +458,7 @@ function buildSol(scene, atm) {
 function buildParticulas(scene, acento, seed) {
   const N=250, pPos=new Float32Array(N*3), pCol=new Float32Array(N*3);
   const ac=hexCol(acento);
-  for(let i=0;i<N;i++){
+  for (let i=0;i<N;i++) {
     pPos[i*3]  =(random(`${seed}-x-${i}`)-0.5)*70;
     pPos[i*3+1]=random(`${seed}-y-${i}`)*22-3;
     pPos[i*3+2]=(random(`${seed}-z-${i}`)-0.5)*70;
@@ -440,83 +470,112 @@ function buildParticulas(scene, acento, seed) {
   pGeo.setAttribute('color',new THREE.BufferAttribute(pCol,3));
   const pts=new THREE.Points(pGeo,new THREE.PointsMaterial({size:0.09,vertexColors:true,transparent:true,opacity:0.5}));
   scene.add(pts);
-  return {geo:pGeo,pos:pPos,N,baseY:Float32Array.from({length:N},(_,i)=>pPos[i*3+1])};
+  const baseY = Float32Array.from({length:N}, (_,i)=>pPos[i*3+1]);
+  return {geo:pGeo,pos:pPos,N,baseY};
 }
 
 // ─── Escena Three.js ──────────────────────────────────────────────────────
+// Una escena por cada bloque (0-3), preconstruida con useMemo-equivalent
+// En Remotion usamos useMemo via React para no reconstruir cada frame
+
+
 function useEscena3D(datos, acento) {
   return useMemo(() => {
     const atmKey = datos.atmosfera || 'atardecer';
     const atmCfg = ATMOSFERAS[atmKey] || ATMOSFERAS.atardecer;
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color(atmCfg.fondo);
-    scene.fog = new THREE.Fog(atmCfg.niebla, 25, 90);
+    // background y fog se declaran en el JSX de ThreeCanvas (escena raíz)
 
-    scene.add(new THREE.AmbientLight(0x111111, 1));
-    const pL1 = new THREE.PointLight(atmCfg.luz1.col, atmCfg.luz1.int, 70);
+    // Luces
+    // Three >= r155 usa luces físicas: con decay 2 la luz cae con el cuadrado de la distancia
+    // y la escena queda negra. decay 0 reproduce el comportamiento del prototipo (r128).
+    scene.add(new THREE.AmbientLight(0xffffff, 0.12));
+    scene.add(new THREE.HemisphereLight(atmCfg.luz2.col, atmCfg.suelo, 0.4));
+    const dir = new THREE.DirectionalLight(atmCfg.luz1.col, 0.7);
+    dir.position.set(...atmCfg.luz1.pos); scene.add(dir);
+    const pL1 = new THREE.PointLight(atmCfg.luz1.col, atmCfg.luz1.int * 0.4, 0, 0);
     pL1.position.set(...atmCfg.luz1.pos); pL1.castShadow=true; scene.add(pL1);
-    const pL2 = new THREE.PointLight(atmCfg.luz2.col, atmCfg.luz2.int, 50);
+    const pL2 = new THREE.PointLight(atmCfg.luz2.col, atmCfg.luz2.int * 0.4, 0, 0);
     pL2.position.set(...atmCfg.luz2.pos); scene.add(pL2);
 
-    const suelo=new THREE.Mesh(new THREE.PlaneGeometry(100,100),new THREE.MeshStandardMaterial({color:atmCfg.suelo,roughness:1}));
+    // Suelo
+    const suelo = new THREE.Mesh(new THREE.PlaneGeometry(100,100), new THREE.MeshStandardMaterial({color:atmCfg.suelo,roughness:1}));
     suelo.rotation.x=-Math.PI/2; suelo.position.y=-3; suelo.receiveShadow=true; scene.add(suelo);
 
+    // Elementos de fondo
     buildMontanias(scene, atmCfg);
-    const sol=buildSol(scene, atmKey);
-    const particulas=buildParticulas(scene, acento, `esc${datos._idx}`);
+    const sol = buildSol(scene, atmKey);
+    const particulas = buildParticulas(scene, acento, `esc${datos._idx}`);
 
     // Instanciar módulos desde el JSON de Claude
-    const op=datos.objeto_principal;
-    const os=datos.objeto_secundario;
     let obj1=null, obj2=null;
+    const op = datos.objeto_principal;
+    const os = datos.objeto_secundario;
 
     if(op && MODULOS[op.tipo]) {
-      obj1=MODULOS[op.tipo](scene, op.color||acento, op.x||0, op.y||0, op.z||0);
+      obj1 = MODULOS[op.tipo](scene, op.color||acento, op.x||0, op.y||0, op.z||0);
     }
     if(os && MODULOS[os.tipo]) {
-      const ox=os.tipo==='multitud'||os.tipo==='manifestantes'?-8:(os.x||-8);
-      obj2=MODULOS[os.tipo](scene, os.color||acento, ox, os.y||0, os.z||0);
+      const ox = os.tipo==='multitud'||os.tipo==='manifestantes' ? -8 : (os.x||-8);
+      obj2 = MODULOS[os.tipo](scene, os.color||acento, ox, os.y||0, os.z||0);
     }
 
     return { scene, pL1, pL2, particulas, obj1, obj2, sol };
   }, [datos._idx, datos.atmosfera, datos.objeto_principal?.tipo, datos.objeto_secundario?.tipo]);
 }
 
-// ─── Componente de escena ─────────────────────────────────────────────────
+// ─── Componente de una escena completa ───────────────────────────────────
 const EscenaThree = ({ datos, encuadreIdx, f, fps, dur }) => {
   const { width, height } = useVideoConfig();
   const escenaIdx = datos._idx || 0;
   const encDefs = ENCUADRES_POR_ESCENA[escenaIdx] || ENCUADRES_POR_ESCENA[0];
   const encDef = encDefs[encuadreIdx] || encDefs[0];
   const acento = datos.color_acento || C.naranja;
-  const { scene, pL1, particulas, obj1, sol } = useEscena3D(datos, acento);
+  const { scene, pL1, particulas, obj1, obj2, sol } = useEscena3D(datos, acento);
 
+  // Posición de cámara determinista por frame
   const camPos = camaraPos(encDef, f, dur);
-  const camLook = camaraLook(encDef, f);
+  const camLook = camaraLook(encDef, f, dur);
 
-  // Partículas deterministas por frame
+  // Animar partículas
   const pPos = particulas.pos;
-  for(let k=0;k<particulas.N;k++){
-    pPos[k*3+1]=((particulas.baseY[k]+3+f*0.004*30)%22)-3;
+  for (let k=0; k<particulas.N; k++) {
+    // Posición calculada desde el frame: Remotion renderiza frames en paralelo y desordenados
+    pPos[k*3+1] = ((particulas.baseY[k] + 3 + f*0.004*30) % 22) - 3;
   }
   particulas.geo.attributes.position.needsUpdate=true;
 
-  pL1.intensity=(ATMOSFERAS[datos.atmosfera||'atardecer'].luz1.int)*(1+Math.sin(f*0.08)*0.15);
-  if(sol) sol.scale.setScalar(1+Math.sin(f*0.05)*0.03);
-  if(obj1){ obj1.position.y=Math.sin(f*0.04)*0.06; obj1.rotation.y=Math.sin(f*0.015)*0.04; }
+  // Latido de la luz
+  pL1.intensity = (ATMOSFERAS[datos.atmosfera||'atardecer'].luz1.int) * (1+Math.sin(f*0.08)*0.15);
 
-  const camRef = useMemo(()=>{
-    const cam=new THREE.PerspectiveCamera(55,width/height,0.1,200);
+  // Sol pulsando
+  if (sol) sol.scale.setScalar(1+Math.sin(f*0.05)*0.03);
+
+  // Movimiento sutil del objeto principal
+  if (obj1) {
+    obj1.position.y = Math.sin(f*0.04)*0.06;
+    obj1.rotation.y = Math.sin(f*0.015)*0.04;
+  }
+
+  // Actualizar cámara directamente en la escena Three.js
+  // En render headless onCreated solo se llama una vez, así que
+  // mutamos la cámara de la escena directamente cada frame
+  const camRef = useMemo(() => {
+    const cam = new THREE.PerspectiveCamera(55, width/height, 0.1, 200);
+    cam.manual = true;
     return cam;
-  },[width,height]);
-  camRef.position.set(camPos.x,camPos.y,camPos.z);
-  camRef.lookAt(camLook.x,camLook.y,camLook.z);
+  }, [width, height]);
+  
+  camRef.position.set(camPos.x, camPos.y, camPos.z);
+  camRef.lookAt(camLook.x, camLook.y, camLook.z);
   camRef.updateProjectionMatrix();
 
   return (
     <ThreeCanvas width={width} height={height} style={{position:'absolute',left:0,top:0}}
-      camera={camRef}
+      camera={camRef} flat linear
     >
+      <color attach="background" args={[ATMOSFERAS[datos.atmosfera||'atardecer'].fondo]}/>
+      <fog attach="fog" args={[ATMOSFERAS[datos.atmosfera||'atardecer'].niebla, 25, 90]}/>
       <primitive object={scene}/>
     </ThreeCanvas>
   );
@@ -524,16 +583,26 @@ const EscenaThree = ({ datos, encuadreIdx, f, fps, dur }) => {
 
 // ─── Cierre de marca ──────────────────────────────────────────────────────
 const CierreVisual = ({ acento, f, fps, dur }) => {
-  const col=acento||C.verde;
-  const rayos=interpolate(f,[8,60],[0,1],EO(Easing.out(Easing.cubic)));
-  const lat=1+Math.sin(f*0.08)*0.06;
-  const p=interpolate(f,[0,Math.max(1,dur)],[0,1],EO(Easing.inOut(Easing.cubic)));
-  const LIENZO={position:'absolute',left:0,top:0,width:1080,height:1920};
+  const col = acento || C.verde;
+  const rayos = interpolate(f,[8,60],[0,1],EO(Easing.out(Easing.cubic)));
+  const lat   = 1+Math.sin(f*0.08)*0.06;
+  const p     = interpolate(f,[0,Math.max(1,dur)],[0,1],EO(Easing.inOut(Easing.cubic)));
+  const LIENZO = {position:'absolute',left:0,top:0,width:1080,height:1920};
   return (
-    <AbsoluteFill style={{transform:`scale(${interpolate(p,[0,1],[1.0,1.4])}) translateY(${interpolate(p,[0,1],[0,40])}px)`,transformOrigin:'540px 850px',overflow:'hidden',background:`radial-gradient(ellipse at 50% 55%, ${col}14 0%, #000 70%)`}}>
+    <AbsoluteFill style={{
+      transform:`scale(${interpolate(p,[0,1],[1.0,1.4])}) translateY(${interpolate(p,[0,1],[0,40])}px)`,
+      transformOrigin:'540px 850px', overflow:'hidden',
+      background:`radial-gradient(ellipse at 50% 55%, ${col}14 0%, #000 70%)`,
+    }}>
       <svg viewBox="0 0 1080 1920" width="1080" height="1920" style={LIENZO}>
-        {Array.from({length:18},(_,k)=>{const ang=(k/18)*Math.PI*2+f*0.0025,ini=170,fin=170+1000*rayos;return <line key={`r${k}`} x1={540+Math.cos(ang)*ini} y1={860+Math.sin(ang)*ini} x2={540+Math.cos(ang)*fin} y2={860+Math.sin(ang)*fin} stroke={k%3===0?C.lima:col} strokeWidth={k%3===0?3:1.5} opacity={0.22}/>;})}
-        {Array.from({length:5},(_,k)=>{const t=((f*0.7+k*52)%260)/260;return <circle key={`o${k}`} cx={540} cy={860} r={120+t*900} fill="none" stroke={col} strokeWidth={3-t*2.2} opacity={(1-t)*0.5}/>;})}
+        {Array.from({length:18},(_,k)=>{
+          const ang=(k/18)*Math.PI*2+f*0.0025,ini=170,fin=170+1000*rayos;
+          return <line key={`r${k}`} x1={540+Math.cos(ang)*ini} y1={860+Math.sin(ang)*ini} x2={540+Math.cos(ang)*fin} y2={860+Math.sin(ang)*fin} stroke={k%3===0?C.lima:col} strokeWidth={k%3===0?3:1.5} opacity={0.22}/>;
+        })}
+        {Array.from({length:5},(_,k)=>{
+          const t=((f*0.7+k*52)%260)/260;
+          return <circle key={`o${k}`} cx={540} cy={860} r={120+t*900} fill="none" stroke={col} strokeWidth={3-t*2.2} opacity={(1-t)*0.5}/>;
+        })}
         <circle cx={540} cy={860} r={260*lat} fill={col} opacity="0.08"/>
         <circle cx={540} cy={860} r={70*lat} fill="none" stroke={col} strokeWidth={4} opacity={interpolate(f,[0,20],[0,0.8],CL)}/>
       </svg>
@@ -541,8 +610,10 @@ const CierreVisual = ({ acento, f, fps, dur }) => {
   );
 };
 
+// ─── Flash ────────────────────────────────────────────────────────────────
 const Flash = ({f}) => <AbsoluteFill style={{backgroundColor:'#000',opacity:interpolate(f,[0,6],[0.6,0],CL),zIndex:40,pointerEvents:'none'}}/>;
 
+// ─── Overlay + Gancho ─────────────────────────────────────────────────────
 const spr = (f,fps,delay=0,cfg={damping:14,stiffness:85}) => spring({frame:Math.max(0,f-delay),fps,config:cfg});
 
 const GanchoTexto = ({lineas, acento, f, fps}) => {
@@ -553,9 +624,11 @@ const GanchoTexto = ({lineas, acento, f, fps}) => {
       {ls.map((l,i)=>{
         const ultima=i===ls.length-1&&ls.length>1,accentLine=i===1;
         const s=spr(f,fps,8+i*10);
-        return (<div key={i} style={{opacity:interpolate(f-(8+i*10),[0,7],[0,1],CL),transform:`translateY(${interpolate(s,[0,1],[70,0])}px)`,marginBottom:6}}>
-          <span style={{fontFamily:ROBOTO,fontWeight:900,fontSize:108,lineHeight:1.0,letterSpacing:-2,display:'inline-block',color:ultima?C.negro:accentLine?C.verde:C.blanco,backgroundColor:ultima?acento:'transparent',padding:ultima?'4px 22px 10px':0,textShadow:ultima?'none':'0 3px 25px rgba(0,0,0,0.95)'}}>{l}</span>
-        </div>);
+        return (
+          <div key={i} style={{opacity:interpolate(f-(8+i*10),[0,7],[0,1],CL),transform:`translateY(${interpolate(s,[0,1],[70,0])}px)`,marginBottom:6}}>
+            <span style={{fontFamily:ROBOTO,fontWeight:900,fontSize:108,lineHeight:1.0,letterSpacing:-2,display:'inline-block',color:ultima?C.negro:accentLine?C.verde:C.blanco,backgroundColor:ultima?acento:'transparent',padding:ultima?'4px 22px 10px':0,textShadow:ultima?'none':'0 3px 25px rgba(0,0,0,0.95)'}}>{l}</span>
+          </div>
+        );
       })}
       <div style={{marginTop:20,height:4,borderRadius:2,width:interpolate(Math.max(0,f-24),[0,28],[0,420],EO(Easing.out(Easing.cubic))),background:`linear-gradient(90deg,${acento},${C.verde})`}}/>
     </div>
@@ -570,20 +643,33 @@ const BarraProgreso = ({f,dur}) => <div style={{position:'absolute',bottom:0,lef
 export const EEVideo = ({ audioUrl, escenas }) => {
   const { durationInFrames, fps } = useVideoConfig();
   const frame = useCurrentFrame();
+
   const data = escenas && typeof escenas==='object' ? escenas : {};
   const escenas4 = Array.isArray(data.escenas) ? data.escenas : [];
-  const gancho = data.gancho || {};
-  const acento = data.color_acento || C.naranja;
-  const TOTAL=13, durIl=Math.floor(durationInFrames/TOTAL);
-  const secuencia=[{esc:0,enc:0},{esc:0,enc:1},{esc:0,enc:2},{esc:1,enc:0},{esc:1,enc:1},{esc:1,enc:2},{esc:2,enc:0},{esc:2,enc:1},{esc:2,enc:2},{esc:3,enc:0},{esc:3,enc:1},{esc:3,enc:2}];
+  const gancho   = data.gancho || {};
+  const acento   = data.color_acento || C.naranja;
+
+  // 4 escenas × 3 encuadres = 12 + cierre = 13
+  const TOTAL  = 13;
+  const durIl  = Math.floor(durationInFrames / TOTAL);
+
+  const secuencia = [
+    {esc:0,enc:0},{esc:0,enc:1},{esc:0,enc:2},
+    {esc:1,enc:0},{esc:1,enc:1},{esc:1,enc:2},
+    {esc:2,enc:0},{esc:2,enc:1},{esc:2,enc:2},
+    {esc:3,enc:0},{esc:3,enc:1},{esc:3,enc:2},
+  ];
 
   return (
     <AbsoluteFill style={{backgroundColor:C.negro,fontFamily:ROBOTO}}>
       {audioUrl ? <Audio src={audioUrl}/> : null}
-      {secuencia.map(({esc,enc},idx)=>{
-        const desde=idx*durIl, duracion=durIl;
-        const datoEsc=escenas4[esc]?{...escenas4[esc],_idx:esc}:{_idx:esc,atmosfera:'atardecer',color_acento:acento};
-        const esGancho=idx===0;
+
+      {secuencia.map(({esc,enc},idx) => {
+        const desde   = idx * durIl;
+        const duracion = durIl;
+        const datoEsc  = escenas4[esc] ? {...escenas4[esc], _idx:esc} : {_idx:esc, atmosfera:'atardecer', color_acento:acento};
+        const esGancho = idx===0;
+
         return (
           <Sequence key={`il${idx}`} from={desde} durationInFrames={duracion}>
             <AbsoluteFill>
@@ -596,18 +682,29 @@ export const EEVideo = ({ audioUrl, escenas }) => {
           </Sequence>
         );
       })}
-      {(()=>{const desde=12*durIl,duracion=durationInFrames-desde;return(
-        <Sequence key="cierre" from={desde} durationInFrames={duracion}>
-          <AbsoluteFill>
-            <CierreVisual acento={acento} f={frame-desde} fps={fps} dur={duracion}/>
-            <Marca f={frame-desde}/>
-            <BarraProgreso f={frame} dur={durationInFrames}/>
-          </AbsoluteFill>
-        </Sequence>
-      );})()}
+
+      {/* Cierre */}
+      {(()=>{
+        const desde=12*durIl, duracion=durationInFrames-desde;
+        return (
+          <Sequence key="cierre" from={desde} durationInFrames={duracion}>
+            <AbsoluteFill>
+              <CierreVisual acento={acento} f={frame-desde} fps={fps} dur={duracion}/>
+              <Marca f={frame-desde}/>
+              <BarraProgreso f={frame} dur={durationInFrames}/>
+            </AbsoluteFill>
+          </Sequence>
+        );
+      })()}
+
+      {/* Flashes */}
       {secuencia.map((_,idx)=>{
         const desde=(idx+1)*durIl-3;
-        return(<Sequence key={`fl${idx}`} from={Math.max(0,desde)} durationInFrames={8}><Flash f={frame-Math.max(0,desde)}/></Sequence>);
+        return (
+          <Sequence key={`fl${idx}`} from={Math.max(0,desde)} durationInFrames={8}>
+            <Flash f={frame-Math.max(0,desde)}/>
+          </Sequence>
+        );
       })}
     </AbsoluteFill>
   );
