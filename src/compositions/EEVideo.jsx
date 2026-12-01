@@ -267,8 +267,8 @@ function buildEdificio(scene, col) {
   });
   // Escombros
   [[-2,-2.5,1],[2,-2.5,-1],[-1,-2.5,-1],[3,-2.5,0]].forEach(([x,y,z])=>{
-    const e = new THREE.Mesh(new THREE.BoxGeometry(0.8+Math.random()*0.4,0.5,0.8), eRoto);
-    e.position.set(x,y,z); e.rotation.y=Math.random()*Math.PI; g.add(e);
+    const e = new THREE.Mesh(new THREE.BoxGeometry(0.8+random(`esc-w-${x}-${z}`)*0.4,0.5,0.8), eRoto);
+    e.position.set(x,y,z); e.rotation.y=random(`esc-r-${x}-${z}`)*Math.PI; g.add(e);
   });
   scene.add(g);
   return g;
@@ -328,7 +328,8 @@ function buildParticulas(scene, acento, seed) {
   pGeo.setAttribute('color',new THREE.BufferAttribute(pCol,3));
   const pts=new THREE.Points(pGeo,new THREE.PointsMaterial({size:0.09,vertexColors:true,transparent:true,opacity:0.5}));
   scene.add(pts);
-  return {geo:pGeo,pos:pPos,N};
+  const baseY = Float32Array.from({length:N}, (_,i)=>pPos[i*3+1]);
+  return {geo:pGeo,pos:pPos,N,baseY};
 }
 
 // ─── Escena Three.js ──────────────────────────────────────────────────────
@@ -341,14 +342,18 @@ function useEscena3D(datos, acento) {
     const atmKey = datos.atmosfera || 'atardecer';
     const atmCfg = ATMOSFERAS[atmKey] || ATMOSFERAS.atardecer;
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color(atmCfg.fondo);
-    scene.fog = new THREE.Fog(atmCfg.niebla, 25, 90);
+    // background y fog se declaran en el JSX de ThreeCanvas (escena raíz)
 
     // Luces
-    scene.add(new THREE.AmbientLight(0x111111, 1));
-    const pL1 = new THREE.PointLight(atmCfg.luz1.col, atmCfg.luz1.int, 70);
+    // Three >= r155 usa luces físicas: con decay 2 la luz cae con el cuadrado de la distancia
+    // y la escena queda negra. decay 0 reproduce el comportamiento del prototipo (r128).
+    scene.add(new THREE.AmbientLight(0xffffff, 0.35));
+    scene.add(new THREE.HemisphereLight(atmCfg.luz2.col, atmCfg.suelo, 0.9));
+    const dir = new THREE.DirectionalLight(atmCfg.luz1.col, 1.2);
+    dir.position.set(...atmCfg.luz1.pos); scene.add(dir);
+    const pL1 = new THREE.PointLight(atmCfg.luz1.col, atmCfg.luz1.int, 0, 0);
     pL1.position.set(...atmCfg.luz1.pos); pL1.castShadow=true; scene.add(pL1);
-    const pL2 = new THREE.PointLight(atmCfg.luz2.col, atmCfg.luz2.int, 50);
+    const pL2 = new THREE.PointLight(atmCfg.luz2.col, atmCfg.luz2.int, 0, 0);
     pL2.position.set(...atmCfg.luz2.pos); scene.add(pL2);
 
     // Suelo
@@ -378,26 +383,6 @@ function useEscena3D(datos, acento) {
   }, [datos._idx, datos.atmosfera, datos.objeto_principal?.tipo, datos.objeto_secundario?.tipo]);
 }
 
-// ─── Componente interno que actualiza cámara cada frame ──────────────────
-const CamaraControl = ({ camPos, camLook, scene, pL1, particulas, obj1, sol, atmKey }) => {
-  // En Remotion con ThreeCanvas, useCurrentFrame() aquí da el frame actual
-  // y el componente se re-renderiza por frame — actualizamos la cámara directamente
-  return (
-    <>
-      <primitive object={scene}/>
-      <perspectiveCamera
-        fov={55} near={0.1} far={200}
-        position={[camPos.x, camPos.y, camPos.z]}
-        onUpdate={(cam) => {
-          cam.lookAt(camLook.x, camLook.y, camLook.z);
-          cam.updateProjectionMatrix();
-        }}
-        makeDefault
-      />
-    </>
-  );
-};
-
 // ─── Componente de una escena completa ───────────────────────────────────
 const EscenaThree = ({ datos, encuadreIdx, f, fps, dur }) => {
   const { width, height } = useVideoConfig();
@@ -414,8 +399,8 @@ const EscenaThree = ({ datos, encuadreIdx, f, fps, dur }) => {
   // Animar partículas
   const pPos = particulas.pos;
   for (let k=0; k<particulas.N; k++) {
-    pPos[k*3+1] += 0.004;
-    if (pPos[k*3+1]>19) pPos[k*3+1]=-3;
+    // Posición calculada desde el frame: Remotion renderiza frames en paralelo y desordenados
+    pPos[k*3+1] = ((particulas.baseY[k] + 3 + f*0.004*30) % 22) - 3;
   }
   particulas.geo.attributes.position.needsUpdate=true;
 
@@ -436,8 +421,9 @@ const EscenaThree = ({ datos, encuadreIdx, f, fps, dur }) => {
   // mutamos la cámara de la escena directamente cada frame
   const camRef = useMemo(() => {
     const cam = new THREE.PerspectiveCamera(55, width/height, 0.1, 200);
+    cam.manual = true;
     return cam;
-  }, []);
+  }, [width, height]);
   
   camRef.position.set(camPos.x, camPos.y, camPos.z);
   camRef.lookAt(camLook.x, camLook.y, camLook.z);
@@ -445,8 +431,10 @@ const EscenaThree = ({ datos, encuadreIdx, f, fps, dur }) => {
 
   return (
     <ThreeCanvas width={width} height={height} style={{position:'absolute',left:0,top:0}}
-      camera={camRef}
+      camera={camRef} flat linear
     >
+      <color attach="background" args={[ATMOSFERAS[datos.atmosfera||'atardecer'].fondo]}/>
+      <fog attach="fog" args={[ATMOSFERAS[datos.atmosfera||'atardecer'].niebla, 25, 90]}/>
       <primitive object={scene}/>
     </ThreeCanvas>
   );
