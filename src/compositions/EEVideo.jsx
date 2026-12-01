@@ -791,16 +791,42 @@ function buildParticulas(scene, acento, seed) {
 // En Remotion usamos useMemo via React para no reconstruir cada frame
 
 
+// ─── Posicionamiento automático por jerarquía ─────────────────────────────
+// j1=protagonista centrado, j2=alrededor, j3=fondo distribuido, j4=ambiente
+const POSICIONES_JERARQUIA = {
+  1: (idx, total) => ({ x: 0,                           y: 0,    z: 0,    sc: 1.4  }),
+  2: (idx, total) => ({ x: (idx%2===0?-5:5),            y: -0.5, z: 2,    sc: 0.9  }),
+  3: (idx, total) => ({ x: -8+idx*4,                    y: -1,   z: 4,    sc: 0.6  }),
+  4: (idx, total) => ({ x: -10+(idx*(20/Math.max(total,1))), y: -1.5, z: 6, sc: 0.4 }),
+};
+
+// Módulos que usan cantidad como tercer arg
+const MODULOS_CANTIDAD = new Set(['multitud','manifestantes','monedas','billetes','llamas','nube','granizo','lluvia']);
+
+function instanciarObjeto(defObj, scene, acento) {
+  if (!defObj || !MODULOS[defObj.tipo]) return null;
+  const col = defObj.color || acento;
+  const n   = defObj.cantidad || 3;
+  if (MODULOS_CANTIDAD.has(defObj.tipo)) return MODULOS[defObj.tipo](scene, col, n);
+  return MODULOS[defObj.tipo](scene, col);
+}
+
 function useEscena3D(datos, acento) {
+  const objetos = Array.isArray(datos.objetos) ? datos.objetos : [];
+  // Para compatibilidad con formato viejo
+  const objetosCompat = objetos.length === 0 ? [
+    datos.objeto_principal  ? { ...datos.objeto_principal,  jerarquia:1 } : null,
+    datos.objeto_secundario ? { ...datos.objeto_secundario, jerarquia:2 } : null,
+  ].filter(Boolean) : objetos;
+
+  const memoKey = objetosCompat.map(o=>o.tipo).join('-');
+
   return useMemo(() => {
     const atmKey = datos.atmosfera || 'atardecer';
     const atmCfg = ATMOSFERAS[atmKey] || ATMOSFERAS.atardecer;
-    const scene = new THREE.Scene();
-    // background y fog se declaran en el JSX de ThreeCanvas (escena raíz)
+    const scene  = new THREE.Scene();
 
-    // Luces
-    // Three >= r155 usa luces físicas: con decay 2 la luz cae con el cuadrado de la distancia
-    // y la escena queda negra. decay 0 reproduce el comportamiento del prototipo (r128).
+    // Luces — sistema del v7 que funciona
     scene.add(new THREE.AmbientLight(0xffffff, 0.35));
     scene.add(new THREE.HemisphereLight(atmCfg.luz2.col, atmCfg.suelo, 0.9));
     const dir = new THREE.DirectionalLight(atmCfg.luz1.col, 1.2);
@@ -810,36 +836,68 @@ function useEscena3D(datos, acento) {
     const pL2 = new THREE.PointLight(atmCfg.luz2.col, atmCfg.luz2.int, 0, 0);
     pL2.position.set(...atmCfg.luz2.pos); scene.add(pL2);
 
-    // Fondo bogotano — cielo, nubes, cerros verdes, asfalto
-    // Suelo ya viene dentro de buildFondoBogota, no agregar suelo aparte
+    // Fondo bogotano
     const { sol } = buildFondoBogota(scene, atmKey, atmCfg, `esc${datos._idx}`);
     const particulas = buildParticulas(scene, acento, `esc${datos._idx}`);
 
-    // Instanciar módulos desde el JSON de Claude
-    let obj1=null, obj2=null;
-    const op = datos.objeto_principal;
-    const os = datos.objeto_secundario;
+    // Instanciar objetos por jerarquía
+    const contadorJ = { 1:0, 2:0, 3:0, 4:0 };
+    const totalJ    = { 1:0, 2:0, 3:0, 4:0 };
+    objetosCompat.forEach(o => { totalJ[o.jerarquia||4]++; });
 
-    // Módulos que reciben cantidad como tercer parámetro
-    const modulosCantidad = ['multitud','manifestantes','monedas','billetes','llamas','nube','granizo','lluvia'];
+    const objInstanciados = objetosCompat.map((defObj) => {
+      const j   = defObj.jerarquia || 4;
+      const idx = contadorJ[j]++;
+      const mesh = instanciarObjeto(defObj, scene, acento);
+      if (!mesh) return null;
 
-    if (op && MODULOS[op.tipo]) {
-      if (modulosCantidad.includes(op.tipo)) {
-        obj1 = MODULOS[op.tipo](scene, op.color||acento, op.cantidad||3);
-      } else {
-        obj1 = MODULOS[op.tipo](scene, op.color||acento);
-      }
-    }
-    if (os && MODULOS[os.tipo]) {
-      if (modulosCantidad.includes(os.tipo)) {
-        obj2 = MODULOS[os.tipo](scene, os.color||acento, os.cantidad||4);
-      } else {
-        obj2 = MODULOS[os.tipo](scene, os.color||acento);
-      }
-    }
+      // Posición automática según jerarquía
+      const posF = POSICIONES_JERARQUIA[j] || POSICIONES_JERARQUIA[4];
+      const pos  = posF(idx, totalJ[j]);
+      mesh.position.set(pos.x, pos.y, pos.z);
+      mesh.scale.setScalar(pos.sc);
 
-    return { scene, pL1, pL2, particulas, obj1, obj2, sol };
-  }, [datos._idx, datos.atmosfera, datos.objeto_principal?.tipo, datos.objeto_secundario?.tipo]);
+      return { mesh, movimiento: defObj.movimiento || null, jerarquia: j };
+    }).filter(Boolean);
+
+    return { scene, pL1, pL2, particulas, sol, objInstanciados };
+  }, [datos._idx, datos.atmosfera, memoKey]);
+}
+
+// ─── Movimientos por tipo ─────────────────────────────────────────────────
+function aplicarMovimiento(obj, movimiento, f, idx) {
+  if (!obj || !movimiento) {
+    // Flotado sutil para todos los objetos sin movimiento asignado
+    obj.position.y += Math.sin(f * 0.04 + idx * 0.8) * 0.002;
+    return;
+  }
+  switch(movimiento) {
+    case 'caer':
+      // Caída cíclica — el objeto baja y reaparece arriba
+      obj.position.y = ((obj.position.y - 0.08 * 0.5 + 15) % 15) - 3;
+      break;
+    case 'pasar':
+      // Cruza de derecha a izquierda y vuelve
+      obj.position.x = ((obj.position.x - 0.12 * 0.5 + 25) % 25) - 12;
+      break;
+    case 'caminar':
+      obj.position.x = ((obj.position.x - 0.05 * 0.5 + 20) % 20) - 10;
+      obj.position.y += Math.sin(f * 0.3 + idx) * 0.003;
+      break;
+    case 'flotar':
+      obj.position.y += Math.sin(f * 0.035 + idx * 1.2) * 0.003;
+      obj.position.x += Math.cos(f * 0.025 + idx) * 0.002;
+      break;
+    case 'pulso':
+      obj.scale.setScalar(obj.scale.x * (1 + Math.sin(f * 0.15 + idx) * 0.004));
+      break;
+    case 'ondear':
+      obj.rotation.z = Math.sin(f * 0.08 + idx) * 0.06;
+      obj.position.y += Math.sin(f * 0.06 + idx) * 0.002;
+      break;
+    default:
+      obj.position.y += Math.sin(f * 0.04 + idx * 0.8) * 0.002;
+  }
 }
 
 // ─── Componente de una escena completa ───────────────────────────────────
@@ -849,7 +907,7 @@ const EscenaThree = ({ datos, encuadreIdx, f, fps, dur }) => {
   const encDefs = ENCUADRES_POR_ESCENA[escenaIdx] || ENCUADRES_POR_ESCENA[0];
   const encDef = encDefs[encuadreIdx] || encDefs[0];
   const acento = datos.color_acento || C.naranja;
-  const { scene, pL1, particulas, obj1, obj2, sol } = useEscena3D(datos, acento);
+  const { scene, pL1, particulas, sol, objInstanciados } = useEscena3D(datos, acento);
 
   // Posición de cámara determinista por frame
   const camPos = camaraPos(encDef, f, dur);
@@ -858,7 +916,6 @@ const EscenaThree = ({ datos, encuadreIdx, f, fps, dur }) => {
   // Animar partículas
   const pPos = particulas.pos;
   for (let k=0; k<particulas.N; k++) {
-    // Posición calculada desde el frame: Remotion renderiza frames en paralelo y desordenados
     pPos[k*3+1] = ((particulas.baseY[k] + 3 + f*0.004*30) % 22) - 3;
   }
   particulas.geo.attributes.position.needsUpdate=true;
@@ -869,11 +926,10 @@ const EscenaThree = ({ datos, encuadreIdx, f, fps, dur }) => {
   // Sol pulsando
   if (sol) sol.scale.setScalar(1+Math.sin(f*0.05)*0.03);
 
-  // Movimiento sutil del objeto principal
-  if (obj1) {
-    obj1.position.y = Math.sin(f*0.04)*0.06;
-    obj1.rotation.y = Math.sin(f*0.015)*0.04;
-  }
+  // Movimientos por objeto según tipo asignado
+  objInstanciados.forEach((o, idx) => {
+    if (o && o.mesh) aplicarMovimiento(o.mesh, o.movimiento, f, idx);
+  });
 
   // Actualizar cámara directamente en la escena Three.js
   // En render headless onCreated solo se llama una vez, así que
