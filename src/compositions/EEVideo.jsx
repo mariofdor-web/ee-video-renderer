@@ -516,7 +516,6 @@ const EscenaThree = ({ datos, encuadreIdx, f, fps, dur }) => {
   return (
     <ThreeCanvas width={width} height={height} style={{position:'absolute',left:0,top:0}}
       camera={camRef}
-      onCreated={({camera})=>{ camera.lookAt(camLook.x,camLook.y,camLook.z); }}
     >
       <primitive object={scene}/>
     </ThreeCanvas>
