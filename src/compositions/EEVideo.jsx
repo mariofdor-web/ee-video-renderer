@@ -1,6 +1,7 @@
+import { useMemo } from 'react';
 import {
   AbsoluteFill, Audio, useCurrentFrame, useVideoConfig,
-  interpolate, Sequence, Easing, random, useMemo, spring,
+  interpolate, Sequence, Easing, random, spring,
 } from 'remotion';
 import { ThreeCanvas } from '@remotion/three';
 import * as THREE from 'three';
