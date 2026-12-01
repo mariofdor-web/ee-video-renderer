@@ -32,30 +32,31 @@ const ATMOSFERAS = {
 };
 
 // ─── Encuadres específicos por escena ─────────────────────────────────────
+// Encuadres más cerca — objetos deben llenar el plano
 const ENCUADRES_POR_ESCENA = [
-  // Escena 0: camión + personas
+  // Escena 0
   [
-    { p:[0,4,20],    l:[0,0,0],     ease:'suave'  },
-    { p:[-7,-1,8],   l:[-8,-1.5,0], ease:'golpe'  },
-    { p:[-14,1,-3],  l:[2,1,-40],   ease:'lineal' },
+    { p:[0,2,12],   l:[0,0,0],    ease:'suave'  },
+    { p:[-4,0,6],   l:[-2,0,0],   ease:'golpe'  },
+    { p:[4,1,8],    l:[0,0,0],    ease:'lineal' },
   ],
-  // Escena 1: caja + monedas
+  // Escena 1
   [
-    { p:[0,3,16],    l:[0,0,0],     ease:'suave'  },
-    { p:[0,10,1],    l:[0,0,0],     ease:'suave'  },
-    { p:[-10,0,6],   l:[-8,-2.5,0], ease:'golpe'  },
+    { p:[0,2,12],   l:[0,0,0],    ease:'suave'  },
+    { p:[0,6,2],    l:[0,0,0],    ease:'suave'  },
+    { p:[-6,0,5],   l:[-4,-1,0],  ease:'golpe'  },
   ],
-  // Escena 2: gráfico + personas
+  // Escena 2
   [
-    { p:[0,4,20],    l:[0,0,0],     ease:'golpe'  },
-    { p:[6,-1,7],    l:[5,-1,0],    ease:'lineal' },
-    { p:[5,3,6],     l:[5.5,-1,0],  ease:'golpe'  },
+    { p:[0,2,12],   l:[0,0,0],    ease:'golpe'  },
+    { p:[4,0,5],    l:[3,-1,0],   ease:'lineal' },
+    { p:[3,2,5],    l:[3,-1,0],   ease:'golpe'  },
   ],
-  // Escena 3: edificio + llamas
+  // Escena 3
   [
-    { p:[0,4,22],    l:[0,2,0],     ease:'suave'  },
-    { p:[0,18,6],    l:[0,0,0],     ease:'suave'  },
-    { p:[-9,-1,5],   l:[-8,-2,0],   ease:'golpe'  },
+    { p:[0,3,14],   l:[0,1,0],    ease:'suave'  },
+    { p:[0,10,4],   l:[0,0,0],    ease:'suave'  },
+    { p:[-5,0,5],   l:[-4,-1,0],  ease:'golpe'  },
   ],
 ];
 
