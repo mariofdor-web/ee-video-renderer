@@ -24,11 +24,16 @@ const easesFn = {
 
 // ─── Atmósferas ───────────────────────────────────────────────────────────
 const ATMOSFERAS = {
-  atardecer: { fondo: 0x1c1240, niebla: 0x2a1030, luz1: { col: 0xFE883C, int: 3,   pos: [-10,10,-10] }, luz2: { col: 0xf08a5d, int: 1.2, pos: [8,3,8]  }, suelo: 0x1a0e08 },
-  noche:     { fondo: 0x020510, niebla: 0x050a18, luz1: { col: 0x3a5090, int: 2,   pos: [-8, 8,-12] }, luz2: { col: 0xc8d8f0, int: 0.6, pos: [6,2,6]  }, suelo: 0x060b14 },
-  tormenta:  { fondo: 0x0a0f0a, niebla: 0x101808, luz1: { col: 0x4a6a40, int: 2,   pos: [-6,10,-8]  }, luz2: { col: 0xE1FD6D, int: 0.8, pos: [10,2,4] }, suelo: 0x0d1208 },
-  neon:      { fondo: 0x020808, niebla: 0x061d1a, luz1: { col: 0xB8F259, int: 2.5, pos: [0, 8, 0]   }, luz2: { col: 0x3affaa, int: 1.2, pos: [8,2,8]  }, suelo: 0x040f0a },
-  mediodia:  { fondo: 0xc8dff0, niebla: 0xf0e8d8, luz1: { col: 0xffffff, int: 4,   pos: [0,20, 0]   }, luz2: { col: 0xd4a040, int: 1,   pos: [-8,4,8] }, suelo: 0xb88040 },
+  // Bogotá atardecer: cielo naranja-rosa, asfalto gris oscuro
+  atardecer: { fondo: 0xd4601a, niebla: 0x8a3a0a, luz1: { col: 0xFE883C, int: 3,   pos: [-10,10,-10] }, luz2: { col: 0xf08a5d, int: 1.2, pos: [8,3,8]  }, suelo: 0x2a2a2a, cielo1: 0xf4722a, cielo2: 0x8a2a60 },
+  // Bogotá noche: cielo azul muy oscuro, asfalto mojado casi negro
+  noche:     { fondo: 0x05080f, niebla: 0x080c18, luz1: { col: 0x3a5090, int: 2,   pos: [-8, 8,-12] }, luz2: { col: 0xc8d8f0, int: 0.6, pos: [6,2,6]  }, suelo: 0x111418, cielo1: 0x05080f, cielo2: 0x0a1428 },
+  // Bogotá tormenta: cielo gris plomo, asfalto mojado con reflejo
+  tormenta:  { fondo: 0x3a3f45, niebla: 0x2a2f35, luz1: { col: 0x8090a0, int: 2,   pos: [-6,10,-8]  }, luz2: { col: 0xc0d0e0, int: 0.8, pos: [10,2,4] }, suelo: 0x1a2025, cielo1: 0x3a3f45, cielo2: 0x252a2f },
+  // Neon: ciudad de noche con luces de neón
+  neon:      { fondo: 0x020808, niebla: 0x061d1a, luz1: { col: 0xB8F259, int: 2.5, pos: [0, 8, 0]   }, luz2: { col: 0x3affaa, int: 1.2, pos: [8,2,8]  }, suelo: 0x0a1410, cielo1: 0x020808, cielo2: 0x040f0a },
+  // Bogotá mediodía: cielo azul claro, asfalto gris caliente
+  mediodia:  { fondo: 0x6aacdc, niebla: 0x9ac8e8, luz1: { col: 0xffffff, int: 4,   pos: [0,20, 0]   }, luz2: { col: 0xd4a040, int: 1,   pos: [-8,4,8] }, suelo: 0x454545, cielo1: 0x6aacdc, cielo2: 0x4a8cc0 },
 };
 
 // ─── Encuadres específicos por escena ─────────────────────────────────────
@@ -380,27 +385,60 @@ const MODULOS = {
     sc.add(g); return g;
   },
 
-  edificio_oficina: (sc, col='#2a3040') => {
+  edificio_oficina: (sc, col='#2a3a4a') => {
     const g=new THREE.Group();
-    const mat=matStd(col,0.8), vMat=matBasic('#ffe8a0',0.7);
-    const edif=new THREE.Mesh(new THREE.BoxGeometry(4,10,3),mat); edif.position.set(0,2,0); g.add(edif);
-    for(let pi=0;pi<6;pi++) for(let wi=0;wi<2;wi++){
-      const v=new THREE.Mesh(new THREE.BoxGeometry(0.6,0.7,0.1),vMat);
-      v.position.set(-0.8+wi*1.6,pi*1.5-1,1.56); g.add(v);
+    // Torre principal
+    const mat=matStd(col,0.6,0.3);
+    const torre=new THREE.Mesh(new THREE.BoxGeometry(4,12,2.5),mat); torre.position.set(0,3,0); torre.castShadow=true; g.add(torre);
+    // Fachada de vidrio (frente)
+    const vidMat=new THREE.MeshStandardMaterial({color:hexCol('#4a7a9a'),roughness:0.1,metalness:0.6,transparent:true,opacity:0.8});
+    const fachada=new THREE.Mesh(new THREE.BoxGeometry(3.6,11.5,0.1),vidMat); fachada.position.set(0,3,1.26); g.add(fachada);
+    // Columnas horizontales (separadores de pisos)
+    for(let pi=0;pi<7;pi++){
+      const sep=new THREE.Mesh(new THREE.BoxGeometry(4,0.12,0.2),matStd('#8aa0b0',0.5,0.4));
+      sep.position.set(0,-1.5+pi*1.6,1.3); g.add(sep);
     }
+    // Columnas verticales
+    [-1.4,0,1.4].forEach(cx=>{
+      const col2=new THREE.Mesh(new THREE.BoxGeometry(0.12,12,0.2),matStd('#6a8898',0.5,0.4));
+      col2.position.set(cx,3,1.3); g.add(col2);
+    });
+    // Ventanas iluminadas
+    for(let pi=0;pi<6;pi++) for(let wi=0;wi<2;wi++){
+      const encendida = random(`vo-${pi}-${wi}`) > 0.3;
+      const vMat=new THREE.MeshBasicMaterial({color:encendida?hexCol('#ffe8a0'):hexCol('#1a2a3a'),transparent:true,opacity:encendida?0.9:0.6});
+      const v=new THREE.Mesh(new THREE.BoxGeometry(0.9,0.9,0.05),vMat);
+      v.position.set(-0.65+wi*1.3,-0.8+pi*1.6,1.32); g.add(v);
+    }
+    // Base/lobby
+    const base=new THREE.Mesh(new THREE.BoxGeometry(5,0.8,3),matStd('#1a2530',0.8));
+    base.position.set(0,-2.6,0); g.add(base);
     sc.add(g); return g;
   },
 
   // ── INFRAESTRUCTURA ───────────────────────────────────────────────────
-  edificio: (sc, col='#2a2a2a', pisos=5) => {
+  edificio: (sc, col='#2a3040', pisos=6) => {
     const g=new THREE.Group();
-    const mat=matStd(col,0.9), eRoto=matStd('#1a1a1a',1);
-    const h=pisos*1.4;
-    const edif=new THREE.Mesh(new THREE.BoxGeometry(4,h,3),mat); edif.position.set(0,h/2-3,0); g.add(edif);
-    const vMat=new THREE.MeshBasicMaterial({color:hexCol('#ffe8a0'),transparent:true,opacity:0.6});
-    [[-1,2],[1,2],[-1,0],[1,0],[-1,-2]].forEach(([wx,wy])=>{
-      const v=new THREE.Mesh(new THREE.BoxGeometry(0.6,0.8,0.1),vMat); v.position.set(wx,wy,1.56); g.add(v);
-    });
+    const h=pisos*1.5;
+    const mat=matStd(col,0.7,0.2);
+    // Cuerpo principal
+    const edif=new THREE.Mesh(new THREE.BoxGeometry(5,h,3),mat); edif.position.set(0,h/2-3,0); edif.castShadow=true; g.add(edif);
+    // Fachada delantera con relieve
+    const fMat=new THREE.MeshStandardMaterial({color:new THREE.Color(col).lerp(new THREE.Color(0xffffff),0.08),roughness:0.6,metalness:0.1});
+    const fach=new THREE.Mesh(new THREE.BoxGeometry(4.6,h,0.2),fMat); fach.position.set(0,h/2-3,1.6); g.add(fach);
+    // Ventanas por piso
+    for(let pi=0;pi<pisos;pi++) for(let wi=0;wi<3;wi++){
+      const enc=random(`ev-${pi}-${wi}`)>0.25;
+      const vMat=new THREE.MeshBasicMaterial({color:enc?hexCol('#ffe090'):hexCol('#0a1520'),transparent:true,opacity:enc?0.95:0.7});
+      const v=new THREE.Mesh(new THREE.BoxGeometry(0.8,0.9,0.1),vMat);
+      v.position.set(-1.4+wi*1.4, -1.8+pi*1.5, 1.72); g.add(v);
+    }
+    // Cornisa
+    const corn=new THREE.Mesh(new THREE.BoxGeometry(5.4,0.25,3.4),matStd('#1a2030',0.8));
+    corn.position.set(0,h-3,0); g.add(corn);
+    // Antena
+    const ant=new THREE.Mesh(new THREE.CylinderGeometry(0.05,0.05,2,6),matStd('#888888',0.5,0.5));
+    ant.position.set(1,h-2,0); g.add(ant);
     sc.add(g); return g;
   },
 
@@ -632,27 +670,101 @@ const MODULOS = {
 };
 
 
-function buildMontanias(scene, atmCfg) {
-  const col = new THREE.Color(atmCfg.fondo).multiplyScalar(1.5);
-  [[-22,-30,14,7],[-6,-32,18,8],[8,-34,12,5],[24,-30,16,7]].forEach(([x,z,h,r])=>{
-    const m = new THREE.Mesh(new THREE.ConeGeometry(r,h,5), new THREE.MeshStandardMaterial({color:col,roughness:1}));
-    m.position.set(x,h/2-3,z); scene.add(m);
-  });
-}
+function buildFondoBogota(scene, atmKey, atmCfg, seed) {
+  const g = new THREE.Group();
 
-function buildSol(scene, atm) {
-  if (atm==='atardecer') {
-    const sol = new THREE.Mesh(new THREE.SphereGeometry(5,16,16), matBasic('#fbc27a',1));
-    sol.position.set(-10,2,-45); scene.add(sol);
-    const halo = new THREE.Mesh(new THREE.SphereGeometry(10,16,16), new THREE.MeshBasicMaterial({color:hexCol('#f08a5d'),transparent:true,opacity:0.1,side:THREE.BackSide}));
-    halo.position.copy(sol.position); scene.add(halo);
-    return sol;
+  // ── Cielo degradado (dos planos con gradiente simulado) ────────────────
+  const c1 = new THREE.Color(atmCfg.cielo1||atmCfg.fondo);
+  const c2 = new THREE.Color(atmCfg.cielo2||atmCfg.fondo);
+  const cieloMat = new THREE.MeshBasicMaterial({ color: c1 });
+  const cielo = new THREE.Mesh(new THREE.PlaneGeometry(200,80), cieloMat);
+  cielo.position.set(0, 20, -50); scene.add(cielo);
+  // Franja inferior del cielo más oscura
+  const cieloInf = new THREE.Mesh(new THREE.PlaneGeometry(200,30), new THREE.MeshBasicMaterial({color:c2}));
+  cieloInf.position.set(0, 5, -49); scene.add(cieloInf);
+
+  // ── Nubes según atmósfera ──────────────────────────────────────────────
+  if (atmKey === 'mediodia' || atmKey === 'atardecer') {
+    // Nubes blancas esponjosas
+    [[-15,12,-35,1.0],[5,14,-38,0.8],[20,11,-33,0.7],[-5,15,-40,0.9]].forEach(([x,y,z,sc])=>{
+      const ng = new THREE.Group();
+      [[0,0,0,2.5,1.4,2],[1.6,0.3,0,2,1.2,1.6],[-1.5,0.2,0,1.8,1.1,1.4]].forEach(([cx,cy,cz,sx,sy,sz])=>{
+        const s = new THREE.Mesh(new THREE.SphereGeometry(1,8,8), new THREE.MeshBasicMaterial({color:0xffffff, transparent:true, opacity: atmKey==='atardecer'?0.75:0.9}));
+        s.scale.set(sx,sy,sz); s.position.set(cx,cy,cz); ng.add(s);
+      });
+      ng.position.set(x,y,z); ng.scale.setScalar(sc); scene.add(ng);
+    });
+  } else if (atmKey === 'tormenta') {
+    // Nubes grises oscuras y densas
+    [[-20,10,-30,1.2],[0,12,-35,1.4],[18,9,-28,1.1],[-8,13,-38,1.3],[10,11,-32,1.0]].forEach(([x,y,z,sc])=>{
+      const ng = new THREE.Group();
+      [[0,0,0,3,1.5,2.5],[2,0.2,0,2.5,1.4,2],[-2,0.1,0,2.2,1.3,1.8],[0.5,-0.4,0,2,1.2,1.5]].forEach(([cx,cy,cz,sx,sy,sz])=>{
+        const col = new THREE.Color(0x4a5055).lerp(new THREE.Color(0x2a2f33), random(`nc-${x}-${cx}`));
+        const s = new THREE.Mesh(new THREE.SphereGeometry(1,8,8), new THREE.MeshBasicMaterial({color:col}));
+        s.scale.set(sx,sy,sz); s.position.set(cx,cy,cz); ng.add(s);
+      });
+      ng.position.set(x,y,z); ng.scale.setScalar(sc); scene.add(ng);
+    });
+    // Lluvia: líneas de lluvia en fondo
+    const lluvMat = new THREE.LineBasicMaterial({color:0x8ab4d4, opacity:0.4, transparent:true});
+    for(let i=0;i<40;i++){
+      const rx = -20 + random(`lr-x-${i}${seed}`)*40;
+      const ry = 2 + random(`lr-y-${i}${seed}`)*14;
+      const rz = -20 + random(`lr-z-${i}${seed}`)*15;
+      const pts=[new THREE.Vector3(rx,ry,rz), new THREE.Vector3(rx-0.3,ry-2.5,rz)];
+      scene.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), lluvMat));
+    }
+  } else if (atmKey === 'noche' || atmKey === 'neon') {
+    // Estrellas
+    for(let i=0;i<80;i++){
+      const s = new THREE.Mesh(new THREE.SphereGeometry(0.08,4,4), new THREE.MeshBasicMaterial({color:0xffffff}));
+      s.position.set(-30+random(`st-x-${i}`)*60, 5+random(`st-y-${i}`)*20, -30-random(`st-z-${i}`)*20);
+      scene.add(s);
+    }
+    // Luna
+    if(atmKey==='noche') {
+      const luna = new THREE.Mesh(new THREE.SphereGeometry(2.5,16,16), new THREE.MeshBasicMaterial({color:0xd8e8f8}));
+      luna.position.set(12,16,-35); scene.add(luna);
+    }
   }
-  if (atm==='noche') {
-    const luna = new THREE.Mesh(new THREE.SphereGeometry(4,16,16), matBasic('#c8d8f0',0.9));
-    luna.position.set(12,5,-40); scene.add(luna);
+
+  // ── Cerros orientales de Bogotá (verdes, al fondo) ────────────────────
+  // Solo en atmósferas con visibilidad — silueta verde real
+  if(atmKey === 'mediodia' || atmKey === 'atardecer') {
+    const verdeOscuro = atmKey==='atardecer' ? 0x2a4a1a : 0x3a6a28;
+    const verdeMedio  = atmKey==='atardecer' ? 0x3a5a28 : 0x4a8038;
+    // Cerro de Monserrate — silueta ondulada
+    [[-18,-20,20,10],[-8,-22,24,12],[4,-24,22,11],[14,-20,18,9],[22,-18,16,8]].forEach(([x,z,h,r],i)=>{
+      const col = i%2===0 ? verdeOscuro : verdeMedio;
+      const m = new THREE.Mesh(new THREE.ConeGeometry(r,h,6), new THREE.MeshStandardMaterial({color:col,roughness:0.9}));
+      m.position.set(x,h/2-5,z); scene.add(m);
+    });
   }
-  return null;
+
+  // ── Asfalto con detalle según atmósfera ───────────────────────────────
+  const sueloColor = new THREE.Color(atmCfg.suelo);
+  const sueloMat = new THREE.MeshStandardMaterial({
+    color: sueloColor, roughness: atmKey==='tormenta'||atmKey==='noche' ? 0.3 : 0.9,
+    metalness: atmKey==='tormenta'||atmKey==='noche' ? 0.4 : 0.0,
+  });
+  const suelo = new THREE.Mesh(new THREE.PlaneGeometry(100,60), sueloMat);
+  suelo.rotation.x=-Math.PI/2; suelo.position.y=-3; suelo.receiveShadow=true; scene.add(suelo);
+
+  // Líneas de demarcación vial
+  const lineaMat = new THREE.MeshBasicMaterial({color:0xffffff, transparent:true, opacity:0.5});
+  for(let i=-3;i<=3;i++){
+    const linea = new THREE.Mesh(new THREE.BoxGeometry(0.2,0.02,3), lineaMat);
+    linea.position.set(i*2.5,-2.98,-5+i*0.5); scene.add(linea);
+  }
+
+  // Reflejo en asfalto mojado (tormenta/noche)
+  if(atmKey==='tormenta'||atmKey==='noche') {
+    const refMat = new THREE.MeshBasicMaterial({color:new THREE.Color(atmCfg.cielo1||atmCfg.fondo), transparent:true, opacity:0.15});
+    const ref = new THREE.Mesh(new THREE.PlaneGeometry(30,15), refMat);
+    ref.rotation.x=-Math.PI/2; ref.position.set(0,-2.95,-3); scene.add(ref);
+  }
+
+  return { sol: null };
 }
 
 function buildParticulas(scene, acento, seed) {
@@ -698,13 +810,9 @@ function useEscena3D(datos, acento) {
     const pL2 = new THREE.PointLight(atmCfg.luz2.col, atmCfg.luz2.int, 0, 0);
     pL2.position.set(...atmCfg.luz2.pos); scene.add(pL2);
 
-    // Suelo
-    const suelo = new THREE.Mesh(new THREE.PlaneGeometry(100,100), new THREE.MeshStandardMaterial({color:atmCfg.suelo,roughness:1}));
-    suelo.rotation.x=-Math.PI/2; suelo.position.y=-3; suelo.receiveShadow=true; scene.add(suelo);
-
-    // Elementos de fondo
-    buildMontanias(scene, atmCfg);
-    const sol = buildSol(scene, atmKey);
+    // Fondo bogotano — cielo, nubes, cerros verdes, asfalto
+    // Suelo ya viene dentro de buildFondoBogota, no agregar suelo aparte
+    const { sol } = buildFondoBogota(scene, atmKey, atmCfg, `esc${datos._idx}`);
     const particulas = buildParticulas(scene, acento, `esc${datos._idx}`);
 
     // Instanciar módulos desde el JSON de Claude
@@ -712,14 +820,22 @@ function useEscena3D(datos, acento) {
     const op = datos.objeto_principal;
     const os = datos.objeto_secundario;
 
+    // Módulos que reciben cantidad como tercer parámetro
+    const modulosCantidad = ['multitud','manifestantes','monedas','billetes','llamas','nube','granizo','lluvia'];
+
     if (op && MODULOS[op.tipo]) {
-      obj1 = MODULOS[op.tipo](scene, op.color||acento, op.x||0, op.y||0, op.z||0);
-    } else if (op && op.tipo === 'camion') {
-      obj1 = buildCamion(scene, op.color||acento);
+      if (modulosCantidad.includes(op.tipo)) {
+        obj1 = MODULOS[op.tipo](scene, op.color||acento, op.cantidad||3);
+      } else {
+        obj1 = MODULOS[op.tipo](scene, op.color||acento);
+      }
     }
     if (os && MODULOS[os.tipo]) {
-      const ox = ['multitud','manifestantes','personas'].includes(os.tipo) ? -8 : (os.x||-8);
-      obj2 = MODULOS[os.tipo](scene, os.color||acento, ox, os.y||0, os.z||0);
+      if (modulosCantidad.includes(os.tipo)) {
+        obj2 = MODULOS[os.tipo](scene, os.color||acento, os.cantidad||4);
+      } else {
+        obj2 = MODULOS[os.tipo](scene, os.color||acento);
+      }
     }
 
     return { scene, pL1, pL2, particulas, obj1, obj2, sol };
