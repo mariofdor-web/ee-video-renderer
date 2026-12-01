@@ -815,13 +815,32 @@ function buildParticulas(scene, acento, seed) {
 // En Remotion usamos useMemo via React para no reconstruir cada frame
 
 
-// ─── Posicionamiento automático por jerarquía ─────────────────────────────
-// j1=protagonista centrado, j2=alrededor, j3=fondo distribuido, j4=ambiente
+// ─── Posicionamiento por nombre ───────────────────────────────────────────
+// Claude especifica posicion por nombre — Remotion la traduce a coordenadas
+const MAPA_POSICION = {
+  'centro':          { x:  0,   y:  0,   z:  0  },
+  'izquierda':       { x: -5,   y:  0,   z:  0  },
+  'derecha':         { x:  5,   y:  0,   z:  0  },
+  'izquierda_fondo': { x: -8,   y:  0,   z: -4  },
+  'derecha_fondo':   { x:  8,   y:  0,   z: -4  },
+  'centro_fondo':    { x:  0,   y:  0,   z: -4  },
+  'izquierda_arriba':{ x: -5,   y:  5,   z: -2  },
+  'derecha_arriba':  { x:  5,   y:  5,   z: -2  },
+  'centro_arriba':   { x:  0,   y:  5,   z: -2  },
+  'calle_izq':       { x: -6,   y: -1.5, z:  5  },
+  'calle_der':       { x:  6,   y: -1.5, z:  5  },
+  'calle_centro':    { x:  0,   y: -1.5, z:  5  },
+};
+
+// Escala por jerarquía — independiente de posición
+const ESCALA_JERARQUIA = { 1: 1.4, 2: 1.0, 3: 0.7, 4: 0.45 };
+
+// Posicionamiento automático por jerarquía como fallback
 const POSICIONES_JERARQUIA = {
-  1: (idx, total) => ({ x: 0,                           y: 0,    z: 0,    sc: 1.4  }),
-  2: (idx, total) => ({ x: (idx%2===0?-5:5),            y: -0.5, z: 2,    sc: 0.9  }),
-  3: (idx, total) => ({ x: -8+idx*4,                    y: -1,   z: 4,    sc: 0.6  }),
-  4: (idx, total) => ({ x: -10+(idx*(20/Math.max(total,1))), y: -1.5, z: 6, sc: 0.4 }),
+  1: (idx, total) => ({ x: 0,            y: 0,    z: 0  }),
+  2: (idx, total) => ({ x: idx%2===0?-5:5, y: -0.5, z: 2 }),
+  3: (idx, total) => ({ x: -8+idx*4,     y: -1,   z: 4  }),
+  4: (idx, total) => ({ x: -10+idx*5,    y: -1.5, z: 6  }),
 };
 
 // Módulos que usan cantidad como tercer arg
@@ -876,11 +895,19 @@ function useEscena3D(datos, acento) {
       const mesh = instanciarObjeto(defObj, scene, acento);
       if (!mesh) return null;
 
-      // Posición automática según jerarquía
-      const posF = POSICIONES_JERARQUIA[j] || POSICIONES_JERARQUIA[4];
-      const pos  = posF(idx, totalJ[j]);
+      // Posición: usar nombre si Claude lo especificó, fallback a jerarquía
+      let pos;
+      if (defObj.posicion && MAPA_POSICION[defObj.posicion]) {
+        pos = MAPA_POSICION[defObj.posicion];
+        // Si hay varios objetos en la misma posición, desplazar ligeramente
+        pos = { x: pos.x + idx * 0.8, y: pos.y, z: pos.z };
+      } else {
+        const posF = POSICIONES_JERARQUIA[j] || POSICIONES_JERARQUIA[4];
+        pos = posF(idx, totalJ[j]);
+      }
+
       mesh.position.set(pos.x, pos.y, pos.z);
-      mesh.scale.setScalar(pos.sc);
+      mesh.scale.setScalar(ESCALA_JERARQUIA[j] || 0.5);
 
       return { mesh, movimiento: defObj.movimiento || null, jerarquia: j };
     }).filter(Boolean);
