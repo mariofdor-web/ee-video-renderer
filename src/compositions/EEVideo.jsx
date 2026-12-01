@@ -15,12 +15,19 @@ const EO = (e) => ({ ...CL, easing: e });
 
 const LOGO_B64 = 'PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4NCjxzdmcgdmVyc2lvbj0iMS4xIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0NCA0NC4xIj4NCjxwYXRoIGZpbGw9IiMxNDE0MTQiIGQ9Ik0yMC4zLDQzLjhjMCwwLjItMC4xLDAuMy0wLjQsMC4zSDAuNEMwLjEsNDQuMSwwLDQ0LDAsNDMuOGMwLTAuMiwwLjEtMC4yLDAuNC0wLjJoMS44YzAuMywwLDAuNS0wLjcsMC41LTJWMTEuN2MwLTEuMy0wLjItMi0wLjUtMkgwLjRDMC4xLDkuNywwLDkuNywwLDkuNWMwLTAuMiwwLjEtMC4zLDAuNC0wLjNoMThjMC4zLDAsMC40LDAuMSwwLjQsMC4zdjEwLjZjMCwwLjMtMC4xLDAuNC0wLjQsMC40Yy0wLjIsMC0wLjMtMC4xLTAuMy0wLjR2LTAuN2MwLjEtMi4zLTAuNS00LjUtMS41LTYuNWMtMC45LTEuOS0yLjktMy4xLTUtMy4xSDguNEM4LjEsOS44LDgsOS45LDgsMTB2MTUuM2MwLDAuMiwwLjEsMC4yLDAuNCwwLjJoMS43YzEuMSwwLDIuMi0wLjYsMi44LTEuNmMwLjgtMSwxLjItMi4zLDEuMS0zLjZ2LTAuNWMwLTAuMiwwLjEtMC40LDAuMy0wLjRjMC4yLDAsMC4zLDAuMSwwLjMsMC40djExLjljMCwwLjMtMC4xLDAuNC0wLjMsMC40Yy0wLjIsMC0wLjQtMC4xLTAuNC0wLjN2LTAuNmMwLTEuMy0wLjQtMi42LTEuMS0zLjdjLTAuNi0xLTEuNi0xLjYtMi44LTEuNkg4LjRjLTAuMywwLTAuNSwwLjEtMC41LDAuM3YxNi45YzAsMC4yLDAuMSwwLjIsMC40LDAuMmgyLjljMi44LDAuMSw1LjUtMS40LDYuOC00YzEtMS45LDEuNi00LDEuNS02LjF2LTAuNmMwLTAuMywwLjEtMC40LDAuNC0wLjRzMC40LDAuMSwwLjQsMC40TDIwLjMsNDMuOHoiLz4NCjxwYXRoIGZpbGw9IiMxNDE0MTQiIGQ9Ik00NCw0My44YzAsMC4yLTAuMSwwLjMtMC40LDAuM0gyNGMtMC4zLDAtMC40LTAuMS0wLjQtMC4zYzAtMC4yLDAuMS0wLjIsMC40LTAuMmgxLjhjMC4zLDAsMC41LTAuNywwLjUtMlYxMS43YzAtMS4zLTAuMi0yLTAuNS0ySDI0Yy0wLjMsMC0wLjQtMC4xLTAuNC0wLjJjMC0wLjIsMC4xLTAuMywwLjQtMC4zaDE4YzAuMywwLDAuNCwwLjEsMC40LDAuM3YxMC42YzAsMC4zLTAuMSwwLjQtMC40LDAuNGMtMC4yLDAtMC4zLTAuMS0wLjMtMC40di0wLjdjMC4xLTIuMy0wLjUtNC41LTEuNS02LjVjLTAuOS0xLjktMi45LTMuMS01LTMuMWgtMy4xYy0wLjMsMC0wLjUsMC4xLTAuNSwwLjJ2MTUuM2MwLDAuMiwwLjEsMC4yLDAuNCwwLjJoMS43YzEuMSwwLDIuMi0wLjYsMi44LTEuNmMwLjgtMSwxLjItMi4zLDEuMS0zLjZ2LTAuNWMwLTAuMiwwLjEtMC40LDAuMy0wLjRjMC4yLDAsMC4zLDAuMSwwLjMsMC40djExLjljMCwwLjMtMC4xLDAuNC0wLjMsMC40Yy0wLjIsMC0wLjQtMC4xLTAuNC0wLjN2LTAuNmMwLTEuMy0wLjQtMi42LTEuMS0zLjdjLTAuNi0xLTEuNi0xLjYtMi44LTEuNmgtMS43Yy0wLjMsMC0wLjUsMC4xLTAuNSwwLjN2MTYuOWMwLDAuMiwwLjEsMC4yLDAuNCwwLjJoMi45YzIuOCwwLjEsNS41LTEuNCw2LjgtNGMxLTEuOSwxLjYtNCwxLjUtNi4xdi0wLjZjMC0wLjMsMC4xLTAuNCwwLjQtMC40czAuNCwwLjEsMC40LDAuNEw0NCw0My44eiIvPg0KPHJlY3QgZmlsbD0iI0VBMEEwQSIgd2lkdGg9IjQ0IiBoZWlnaHQ9IjUuNiIvPg0KPC9zdmc+DQo=';
 
-// ─── Ease functions ───────────────────────────────────────────────────────
+// ─── Utils ────────────────────────────────────────────────────────────────
 const easesFn = {
   suave:  (t) => t < 0.5 ? 2*t*t : -1+(4-2*t)*t,
   golpe:  (t) => 1 - Math.pow(1-t, 4),
   lineal: (t) => t,
 };
+const hexCol = (h) => {
+  const s = String(h||'#888888').replace('#','');
+  const v = s.padEnd(6,'0').slice(0,6);
+  return new THREE.Color(parseInt(v.slice(0,2),16)/255, parseInt(v.slice(2,4),16)/255, parseInt(v.slice(4,6),16)/255);
+};
+const matStd  = (col, rough=0.7, metal=0) => new THREE.MeshStandardMaterial({ color: hexCol(col), roughness: rough, metalness: metal });
+const matBasic = (col, op=1) => new THREE.MeshBasicMaterial({ color: hexCol(col), transparent: op<1, opacity: op });
 
 // ─── Atmósferas ───────────────────────────────────────────────────────────
 const ATMOSFERAS = {
@@ -31,283 +38,388 @@ const ATMOSFERAS = {
   mediodia:  { fondo: 0xc8dff0, niebla: 0xf0e8d8, luz1: { col: 0xffffff, int: 4,   pos: [0,20, 0]   }, luz2: { col: 0xd4a040, int: 1,   pos: [-8,4,8] }, suelo: 0xb88040 },
 };
 
-// ─── Encuadres específicos por escena ─────────────────────────────────────
+// ─── Encuadres por escena ─────────────────────────────────────────────────
 const ENCUADRES_POR_ESCENA = [
-  // Escena 0: camión + personas
-  [
-    { p:[0,4,20],    l:[0,0,0],     ease:'suave'  },
-    { p:[-7,-1,8],   l:[-8,-1.5,0], ease:'golpe'  },
-    { p:[-14,1,-3],  l:[2,1,-40],   ease:'lineal' },
-  ],
-  // Escena 1: caja + monedas
-  [
-    { p:[0,3,16],    l:[0,0,0],     ease:'suave'  },
-    { p:[0,10,1],    l:[0,0,0],     ease:'suave'  },
-    { p:[-10,0,6],   l:[-8,-2.5,0], ease:'golpe'  },
-  ],
-  // Escena 2: gráfico + personas
-  [
-    { p:[0,4,20],    l:[0,0,0],     ease:'golpe'  },
-    { p:[6,-1,7],    l:[5,-1,0],    ease:'lineal' },
-    { p:[5,3,6],     l:[5.5,-1,0],  ease:'golpe'  },
-  ],
-  // Escena 3: edificio + llamas
-  [
-    { p:[0,4,22],    l:[0,2,0],     ease:'suave'  },
-    { p:[0,18,6],    l:[0,0,0],     ease:'suave'  },
-    { p:[-9,-1,5],   l:[-8,-2,0],   ease:'golpe'  },
-  ],
+  [ { p:[0,4,20],   l:[0,0,0],     ease:'suave'  }, { p:[-7,-1,8],  l:[-8,-1.5,0], ease:'golpe'  }, { p:[-14,1,-3], l:[2,1,-40],   ease:'lineal' } ],
+  [ { p:[0,3,16],   l:[0,0,0],     ease:'suave'  }, { p:[0,10,1],   l:[0,0,0],     ease:'suave'  }, { p:[-10,0,6],  l:[-8,-2.5,0], ease:'golpe'  } ],
+  [ { p:[0,4,20],   l:[0,0,0],     ease:'golpe'  }, { p:[6,-1,7],   l:[5,-1,0],    ease:'lineal' }, { p:[5,3,6],    l:[5.5,-1,0],  ease:'golpe'  } ],
+  [ { p:[0,4,22],   l:[0,2,0],     ease:'suave'  }, { p:[0,18,6],   l:[0,0,0],     ease:'suave'  }, { p:[-9,-1,5],  l:[-8,-2,0],   ease:'golpe'  } ],
 ];
 
-// ─── Cámara: posición en frame dado ──────────────────────────────────────
-// Traduce el movimiento perpetuo del HTML a función determinista de frame.
-// easedT: 0→1 según el ease del encuadre actual
-// drift: oscilación sinusoidal de baja frecuencia que nunca llega a cero
+// ─── Cámara determinista por frame ────────────────────────────────────────
 function camaraPos(encDef, f, durFrames) {
   const easeFn = easesFn[encDef.ease] || easesFn.suave;
   const t = Math.min(f / Math.max(1, durFrames), 1);
   const easedT = easeFn(t);
-
-  // Posición interpolada desde el encuadre anterior (simplificado: desde detrás)
-  const px = encDef.p[0], py = encDef.p[1], pz = encDef.p[2];
-  // Drift perpetuo: movimiento residual en la dirección de llegada
-  // Se desacelera con (1 - easedT)^2 pero nunca llega a cero porque añadimos sin()
   const driftAmp = 0.18;
-  const driftFreq = 0.018; // ~0.5 ciclos en 180 frames (6s)
+  const driftFreq = 0.018;
   const drift = driftAmp * (Math.sin(f * driftFreq) + Math.sin(f * driftFreq * 0.6 + 1.2));
-
-  // La cámara llega a destino con el ease pero sigue moviéndose
-  const arrivedT = Math.pow(easedT, 0.7); // llega más rápido pero con residual
-  return {
-    x: px + drift * (1 - py * 0.01),
-    y: py + drift * 0.3,
-    z: pz + drift * 0.5 + (1 - arrivedT) * 8,
-  };
+  const arrivedT = Math.pow(easedT, 0.7);
+  return { x: encDef.p[0] + drift*(1-encDef.p[1]*0.01), y: encDef.p[1]+drift*0.3, z: encDef.p[2]+drift*0.5+(1-arrivedT)*8 };
 }
-
-function camaraLook(encDef, f, durFrames) {
-  const lx = encDef.l[0], ly = encDef.l[1], lz = encDef.l[2];
+function camaraLook(encDef, f) {
   const drift = 0.06 * Math.sin(f * 0.012 + 0.5);
-  return { x: lx + drift, y: ly + drift * 0.3, z: lz };
+  return { x: encDef.l[0]+drift, y: encDef.l[1]+drift*0.3, z: encDef.l[2] };
 }
 
-// ─── Objetos 3D ───────────────────────────────────────────────────────────
-const hexCol = (h) => {
-  const s = String(h||'#888888').replace('#','');
-  const v = s.padEnd(6,'0').slice(0,6);
-  const r = parseInt(v.slice(0,2),16)/255;
-  const g = parseInt(v.slice(2,4),16)/255;
-  const b = parseInt(v.slice(4,6),16)/255;
-  return new THREE.Color(r,g,b);
+// ─── CATÁLOGO DE MÓDULOS ──────────────────────────────────────────────────
+const MODULOS = {
+
+  // ── PERSONAS Y SOCIEDAD ──────────────────────────────────────────────
+  persona: (sc, col, x=0, y=0, z=0) => {
+    const g=new THREE.Group(); g.position.set(x,y,z);
+    const mat=matStd(col,0.8), piel=matStd('#6b3a24',0.9);
+    const corps=new THREE.Mesh(new THREE.CylinderGeometry(0.32,0.26,1.1,8),mat); corps.position.y=0; g.add(corps);
+    const cab=new THREE.Mesh(new THREE.SphereGeometry(0.27,8,8),piel); cab.position.y=0.9; g.add(cab);
+    const p1=new THREE.Mesh(new THREE.CylinderGeometry(0.1,0.09,0.9,6),piel); p1.position.set(-0.14,-1,0); g.add(p1);
+    const p2=new THREE.Mesh(new THREE.CylinderGeometry(0.1,0.09,0.9,6),piel); p2.position.set(0.14,-1,0); g.add(p2);
+    sc.add(g); return g;
+  },
+
+  multitud: (sc, col, n=8) => {
+    const g=new THREE.Group(); const cols=['#EA0A0A','#2f7ac7','#f2c230','#B8F259','#d64f8c','#FE883C','#aaaaaa'];
+    const pieles=['#6b3a24','#7a4a2a','#5a2e18','#8a5a3a'];
+    const alts=[1.1,1.0,1.15,0.95,1.05,0.65,1.1,1.0];
+    for(let i=0;i<Math.min(n,10);i++){
+      const h=alts[i%alts.length],an=h<0.8?0.20:0.30;
+      const pg=new THREE.Group();
+      pg.add(Object.assign(new THREE.Mesh(new THREE.CylinderGeometry(an,an*0.85,h*1.1,8),matStd(cols[i%cols.length],0.8)),{position:new THREE.Vector3(0,0,0)}));
+      const cab=new THREE.Mesh(new THREE.SphereGeometry(h<0.8?0.21:0.27,8,8),matStd(pieles[i%pieles.length],0.9));
+      cab.position.y=h*0.55+(h<0.8?0.21:0.27); pg.add(cab);
+      pg.position.set(-6+i*1.5,-1.6+(h<0.8?0.1:0),(i%2)*0.5+(i%3)*0.18);
+      pg.rotation.y=-0.06*(i%3); g.add(pg);
+    }
+    sc.add(g); return g;
+  },
+
+  manifestantes: (sc, col, n=6) => {
+    const g=new THREE.Group();
+    for(let i=0;i<Math.min(n,8);i++){
+      const pg=new THREE.Group();
+      const c=matStd(['#EA0A0A','#ffffff','#2f7ac7'][i%3],0.8), piel=matStd('#6b3a24',0.9);
+      pg.add(Object.assign(new THREE.Mesh(new THREE.CylinderGeometry(0.3,0.25,1.1,8),c),{position:new THREE.Vector3(0,0,0)}));
+      const cab=new THREE.Mesh(new THREE.SphereGeometry(0.27,8,8),piel); cab.position.y=0.9; pg.add(cab);
+      // Cartel (rectángulo blanco levantado)
+      const cartel=new THREE.Mesh(new THREE.BoxGeometry(0.6,0.5,0.05),matStd('#ffffff',0.6));
+      cartel.position.set(0,1.6,0); pg.add(cartel);
+      const palo=new THREE.Mesh(new THREE.CylinderGeometry(0.03,0.03,1.2,6),matStd('#8a6a4a',0.9));
+      palo.position.set(0,1.0,0); pg.add(palo);
+      pg.position.set(-5+i*1.6,-1.6,(i%2)*0.5); g.add(pg);
+    }
+    sc.add(g); return g;
+  },
+
+  // ── ECONOMÍA ──────────────────────────────────────────────────────────
+  monedas: (sc, col='#FE883C', n=4) => {
+    const g=new THREE.Group();
+    const mat=new THREE.MeshStandardMaterial({color:hexCol(col),metalness:0.8,roughness:0.2});
+    for(let i=0;i<Math.min(n,6);i++){
+      const m=new THREE.Mesh(new THREE.CylinderGeometry(0.8,0.8,0.15,16),mat);
+      m.position.set(i*1.1-n*0.55,-2.5+i*0.3,i*0.25); m.rotation.x=0.2+i*0.15; m.rotation.z=i*0.08; g.add(m);
+    }
+    g.position.set(-4,0,0); sc.add(g); return g;
+  },
+
+  billetes: (sc, col='#B8F259', n=5) => {
+    const g=new THREE.Group();
+    for(let i=0;i<n;i++){
+      const b=new THREE.Mesh(new THREE.BoxGeometry(1.6,0.05,0.9),matStd(col,0.6));
+      b.position.set((i-n/2)*0.3,-2+i*0.4,(i-n/2)*0.2); b.rotation.y=i*0.15-0.3; b.rotation.x=i*0.05; g.add(b);
+    }
+    g.position.set(-4,0,0); sc.add(g); return g;
+  },
+
+  grafico_barras: (sc, col='#B8F259') => {
+    const g=new THREE.Group();
+    const vals=[4.5,3.8,3.0,2.2,1.4];
+    vals.forEach((h,i)=>{
+      const isRed=i>1, bMat=matStd(isRed?'#EA0A0A':'#444444',0.6);
+      if(isRed){bMat.emissive=hexCol('#EA0A0A');bMat.emissiveIntensity=0.3;}
+      const bar=new THREE.Mesh(new THREE.BoxGeometry(0.9,h,0.9),bMat);
+      bar.position.set(-4+i*2,h/2-3,0); g.add(bar);
+    });
+    sc.add(g); return g;
+  },
+
+  grafico_caida: (sc, col='#EA0A0A') => {
+    const g=new THREE.Group();
+    const vals=[4.5,3.8,3.0,2.2,1.4];
+    vals.forEach((h,i)=>{ const bar=new THREE.Mesh(new THREE.BoxGeometry(0.9,h,0.9),matStd(i<2?'#444':col,0.6)); bar.position.set(-4+i*2,h/2-3,0); g.add(bar); });
+    const fMat=matStd(col,0.4,0.2);
+    const fBody=new THREE.Mesh(new THREE.BoxGeometry(0.3,3,0.3),fMat); fBody.position.set(5.5,-0.5,0); g.add(fBody);
+    const fHead=new THREE.Mesh(new THREE.ConeGeometry(0.6,1,4),fMat); fHead.position.set(5.5,-2.5,0); fHead.rotation.z=Math.PI; g.add(fHead);
+    sc.add(g); return g;
+  },
+
+  edificio_oficina: (sc, col='#2a3040') => {
+    const g=new THREE.Group();
+    const mat=matStd(col,0.8), vMat=matBasic('#ffe8a0',0.7);
+    const edif=new THREE.Mesh(new THREE.BoxGeometry(4,10,3),mat); edif.position.set(0,2,0); g.add(edif);
+    for(let pi=0;pi<6;pi++) for(let wi=0;wi<2;wi++){
+      const v=new THREE.Mesh(new THREE.BoxGeometry(0.6,0.7,0.1),vMat);
+      v.position.set(-0.8+wi*1.6,pi*1.5-1,1.56); g.add(v);
+    }
+    sc.add(g); return g;
+  },
+
+  // ── INFRAESTRUCTURA ───────────────────────────────────────────────────
+  edificio: (sc, col='#2a2a2a', pisos=5) => {
+    const g=new THREE.Group();
+    const mat=matStd(col,0.9), eRoto=matStd('#1a1a1a',1);
+    const h=pisos*1.4;
+    const edif=new THREE.Mesh(new THREE.BoxGeometry(4,h,3),mat); edif.position.set(0,h/2-3,0); g.add(edif);
+    const vMat=new THREE.MeshBasicMaterial({color:hexCol('#ffe8a0'),transparent:true,opacity:0.6});
+    [[-1,2],[1,2],[-1,0],[1,0],[-1,-2]].forEach(([wx,wy])=>{
+      const v=new THREE.Mesh(new THREE.BoxGeometry(0.6,0.8,0.1),vMat); v.position.set(wx,wy,1.56); g.add(v);
+    });
+    sc.add(g); return g;
+  },
+
+  hospital: (sc, col='#e8e8e8') => {
+    const g=new THREE.Group();
+    const mat=matStd(col,0.6);
+    const cuerpo=new THREE.Mesh(new THREE.BoxGeometry(5,6,4),mat); cuerpo.position.set(0,0,0); g.add(cuerpo);
+    const ala=new THREE.Mesh(new THREE.BoxGeometry(3,4,3),mat); ala.position.set(-4,-1,0); g.add(ala);
+    const cruV=new THREE.Mesh(new THREE.BoxGeometry(0.4,2,0.3),matBasic('#EA0A0A')); cruV.position.set(0,2,2.1); g.add(cruV);
+    const cruH=new THREE.Mesh(new THREE.BoxGeometry(2,0.4,0.3),matBasic('#EA0A0A')); cruH.position.set(0,2,2.1); g.add(cruH);
+    sc.add(g); return g;
+  },
+
+  puente: (sc, col='#888888') => {
+    const g=new THREE.Group();
+    const mat=matStd(col,0.7,0.3);
+    const tablero=new THREE.Mesh(new THREE.BoxGeometry(14,0.3,3),mat); tablero.position.set(0,-1,0); g.add(tablero);
+    [[-5,0],[5,0]].forEach(([x,z])=>{
+      const col2=new THREE.Mesh(new THREE.CylinderGeometry(0.2,0.2,4,8),mat); col2.position.set(x,1,z); g.add(col2);
+    });
+    const cab=new THREE.Mesh(new THREE.BoxGeometry(14,0.2,0.2),mat); cab.position.set(0,3,0); g.add(cab);
+    [[0,3,0],[0,3,0]].forEach((_,i)=>{
+      for(let j=-6;j<=6;j+=2){
+        const c=new THREE.Mesh(new THREE.BoxGeometry(0.08,3,0.08),mat); c.position.set(j,1.5,i===0?1.2:-1.2); g.add(c);
+      }
+    });
+    sc.add(g); return g;
+  },
+
+  // ── NATURALEZA Y CLIMA ────────────────────────────────────────────────
+  sol: (sc) => {
+    const g=new THREE.Group();
+    const solM=new THREE.Mesh(new THREE.SphereGeometry(2.5,16,16),matBasic('#fbc27a'));
+    const halo=new THREE.Mesh(new THREE.SphereGeometry(4,16,16),new THREE.MeshBasicMaterial({color:hexCol('#f08a5d'),transparent:true,opacity:0.15,side:THREE.BackSide}));
+    halo.position.copy(solM.position); g.add(solM); g.add(halo);
+    g.position.set(-4,3,-15); sc.add(g); return g;
+  },
+
+  nube: (sc, col='#8090a8', n=1) => {
+    const g=new THREE.Group();
+    const mat=matStd(col,1);
+    for(let k=0;k<n;k++){
+      const ng=new THREE.Group();
+      [[0,0,0,2.5,1.5,2],[1.8,0.4,0,2,1.4,1.8],[-1.8,0.3,0,1.8,1.3,1.6],[0.8,-0.5,0,1.5,1,1.5]].forEach(([x,y,z,sx,sy,sz])=>{
+        const s=new THREE.Mesh(new THREE.SphereGeometry(1,10,10),mat);
+        s.scale.set(sx,sy,sz); s.position.set(x,y,z); ng.add(s);
+      });
+      ng.position.set(k*6-n*3,5+k*0.5,-4+k*2); ng.scale.setScalar(0.9+k*0.1); g.add(ng);
+    }
+    sc.add(g); return g;
+  },
+
+  lluvia: (sc) => {
+    const g=new THREE.Group();
+    const mat=new THREE.LineBasicMaterial({color:0x8ab4d4,opacity:0.6,transparent:true});
+    for(let i=0;i<30;i++){
+      const pts=[new THREE.Vector3(-8+i*0.6,4+random(`r-y-${i}`)*6,-2+random(`r-z-${i}`)*4),new THREE.Vector3(-8+i*0.6-0.2,2+random(`r-y-${i}`)*6,-2+random(`r-z-${i}`)*4)];
+      g.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),mat));
+    }
+    sc.add(g); return g;
+  },
+
+  granizo: (sc) => {
+    const g=new THREE.Group();
+    const mat=matBasic('#ddeeff',0.9);
+    for(let i=0;i<20;i++){
+      const gr=new THREE.Mesh(new THREE.SphereGeometry(0.08+random(`gr-${i}`)*0.1,6,6),mat);
+      gr.position.set(-6+i*0.7,2+random(`gy-${i}`)*5,-1+random(`gz-${i}`)*4); g.add(gr);
+    }
+    sc.add(g); return g;
+  },
+
+  llamas: (sc, col='#EA0A0A', n=3) => {
+    const g=new THREE.Group();
+    for(let i=0;i<Math.min(n,6);i++){
+      const lMat=new THREE.MeshStandardMaterial({color:hexCol(i%2===0?'#EA0A0A':'#FE883C'),emissive:hexCol(i%2===0?'#880000':'#883300'),emissiveIntensity:1,transparent:true,opacity:0.85});
+      const ll=new THREE.Mesh(new THREE.ConeGeometry(0.4+i*0.1,1.5+i*0.3,6),lMat);
+      ll.position.set(i*1.4-n*0.7,-2+0.75+i*0.15,i*0.2); g.add(ll);
+    }
+    g.position.set(-4,0,0); sc.add(g); return g;
+  },
+
+  inundacion: (sc, col='#2255aa') => {
+    const g=new THREE.Group();
+    const mat=new THREE.MeshStandardMaterial({color:hexCol(col),roughness:0.1,metalness:0.3,transparent:true,opacity:0.75});
+    const agua=new THREE.Mesh(new THREE.PlaneGeometry(20,10),mat); agua.rotation.x=-Math.PI/2; agua.position.y=-2; g.add(agua);
+    for(let i=0;i<6;i++){
+      const ola=new THREE.Mesh(new THREE.TorusGeometry(1+i*0.5,0.15,8,20,Math.PI),matStd('#4488cc',0.3,0.4));
+      ola.position.set(-4+i*1.5,-1.8,0); ola.rotation.x=Math.PI/2; g.add(ola);
+    }
+    sc.add(g); return g;
+  },
+
+  montanas: (sc, col='#1a0d20') => {
+    const g=new THREE.Group();
+    [[-22,-30,14,7],[-6,-32,18,8],[8,-34,12,5],[24,-30,16,7]].forEach(([x,z,h,r])=>{
+      const m=new THREE.Mesh(new THREE.ConeGeometry(r,h,5),matStd(col,1)); m.position.set(x,h/2-3,z); g.add(m);
+    });
+    sc.add(g); return g;
+  },
+
+  rio: (sc) => {
+    const g=new THREE.Group();
+    const mat=new THREE.MeshStandardMaterial({color:hexCol('#1a4a7a'),roughness:0.1,metalness:0.3,transparent:true,opacity:0.8});
+    const rio=new THREE.Mesh(new THREE.PlaneGeometry(30,4),mat); rio.rotation.x=-Math.PI/2; rio.position.y=-2.9; rio.rotation.z=0.3; g.add(rio);
+    sc.add(g); return g;
+  },
+
+  // ── TRANSPORTE ────────────────────────────────────────────────────────
+  camion: (sc, col='#FE883C') => {
+    const g=new THREE.Group();
+    const cajaMat=matStd('#d0c8b8',0.7), cabMat=matStd(col,0.5,0.2), negro=matStd('#111111',1);
+    const intM=new THREE.MeshStandardMaterial({color:hexCol('#040402'),side:THREE.BackSide});
+    const caja=new THREE.Mesh(new THREE.BoxGeometry(7,3.2,3.6),cajaMat); caja.position.set(-1.5,0.4,0); g.add(caja);
+    const interior=new THREE.Mesh(new THREE.BoxGeometry(6.6,2.8,3.2),intM); interior.position.set(-1.5,0.4,0); g.add(interior);
+    const cruMat=matBasic('#ffffff');
+    const cv=new THREE.Mesh(new THREE.BoxGeometry(0.15,1.2,0.08),cruMat); cv.position.set(-1.5,0.4,1.86); g.add(cv);
+    const ch=new THREE.Mesh(new THREE.BoxGeometry(1.2,0.15,0.08),cruMat); ch.position.set(-1.5,0.4,1.86); g.add(ch);
+    const cab=new THREE.Mesh(new THREE.BoxGeometry(3,3.2,3.6),cabMat); cab.position.set(3.5,0.3,0); g.add(cab);
+    const ch2=new THREE.Mesh(new THREE.BoxGeometry(10,0.5,3.2),negro); ch2.position.set(0,-1.4,0); g.add(ch2);
+    const rGeo=new THREE.CylinderGeometry(0.85,0.85,0.5,14);
+    [[-3,1.7],[-3,-1.7],[0,1.7],[0,-1.7],[3.5,1.7],[3.5,-1.7]].forEach(([x,z])=>{
+      const r=new THREE.Mesh(rGeo,negro); r.rotation.z=Math.PI/2; r.position.set(x,-1.65,z); g.add(r);
+    });
+    g.position.set(2,0,0); sc.add(g); return g;
+  },
+
+  carro: (sc, col='#EA0A0A') => {
+    const g=new THREE.Group();
+    const mat=matStd(col,0.4,0.3), negro=matStd('#111',1);
+    const cuerpo=new THREE.Mesh(new THREE.BoxGeometry(5,1.2,2.4),mat); cuerpo.position.set(0,0,0); g.add(cuerpo);
+    const techo=new THREE.Mesh(new THREE.BoxGeometry(3,0.9,2.2),mat); techo.position.set(-0.3,1.0,0); g.add(techo);
+    const rGeo=new THREE.CylinderGeometry(0.5,0.5,0.4,12);
+    [[-1.6,1.1],[-1.6,-1.1],[1.6,1.1],[1.6,-1.1]].forEach(([x,z])=>{
+      const r=new THREE.Mesh(rGeo,negro); r.rotation.z=Math.PI/2; r.position.set(x,-0.7,z); g.add(r);
+    });
+    g.position.set(0,0,0); sc.add(g); return g;
+  },
+
+  avion: (sc, col='#E0E0E0') => {
+    const g=new THREE.Group();
+    const mat=matStd(col,0.4,0.4);
+    const fuselaje=new THREE.Mesh(new THREE.CylinderGeometry(0.6,0.5,8,12),mat); fuselaje.rotation.z=Math.PI/2; fuselaje.position.set(0,0,0); g.add(fuselaje);
+    const alaGeo=new THREE.BoxGeometry(0.3,8,2); const ala=new THREE.Mesh(alaGeo,mat); ala.rotation.z=Math.PI/2; ala.position.set(0,0,0); g.add(ala);
+    const cola=new THREE.Mesh(new THREE.BoxGeometry(0.2,2,1.5),mat); cola.position.set(-3.5,0.8,0); cola.rotation.z=-0.3; g.add(cola);
+    g.position.set(0,2,0); g.rotation.y=0.3; sc.add(g); return g;
+  },
+
+  // ── OBJETOS NARRATIVOS ────────────────────────────────────────────────
+  documento: (sc, col='#E0E0E0') => {
+    const g=new THREE.Group();
+    const mat=matStd(col,0.5);
+    const doc=new THREE.Mesh(new THREE.BoxGeometry(3,4,0.1),mat); doc.position.set(0,0,0); g.add(doc);
+    // Líneas de texto
+    const linMat=matBasic('#888888',0.6);
+    for(let i=0;i<5;i++){
+      const lin=new THREE.Mesh(new THREE.BoxGeometry(2.2,0.08,0.05),linMat); lin.position.set(0,1.5-i*0.6,0.06); g.add(lin);
+    }
+    // Sello rojo
+    const sello=new THREE.Mesh(new THREE.CylinderGeometry(0.5,0.5,0.05,12),matBasic('#EA0A0A',0.7));
+    sello.rotation.x=Math.PI/2; sello.position.set(0.8,-1.3,0.08); g.add(sello);
+    sc.add(g); return g;
+  },
+
+  celular: (sc, col='#1a1a1a') => {
+    const g=new THREE.Group();
+    const mat=matStd(col,0.3,0.6);
+    const body=new THREE.Mesh(new THREE.BoxGeometry(1.5,3,0.15),mat); g.add(body);
+    const pantalla=new THREE.Mesh(new THREE.BoxGeometry(1.3,2.7,0.05),matStd('#1a3a5a',0.1,0.5)); pantalla.position.z=0.1; g.add(pantalla);
+    const luz=new THREE.Mesh(new THREE.BoxGeometry(1.3,2.7,0.02),matBasic('#2255aa',0.3)); luz.position.z=0.12; g.add(luz);
+    sc.add(g); return g;
+  },
+
+  termometro: (sc, temp=25, col='#FE883C') => {
+    const g=new THREE.Group();
+    const tubeMat=matStd('#dddddd',0.3,0.5), mercMat=matBasic(col);
+    const tube=new THREE.Mesh(new THREE.CylinderGeometry(0.2,0.2,5,12),tubeMat); tube.position.y=2.5; g.add(tube);
+    const bulbo=new THREE.Mesh(new THREE.SphereGeometry(0.45,12,12),mercMat); g.add(bulbo);
+    const hMerc=Math.min((temp/50)*4.5,4.5);
+    const merc=new THREE.Mesh(new THREE.CylinderGeometry(0.14,0.14,hMerc,8),mercMat); merc.position.y=hMerc/2; g.add(merc);
+    for(let i=0;i<5;i++){
+      const mark=new THREE.Mesh(new THREE.BoxGeometry(0.5,0.08,0.1),tubeMat); mark.position.set(0.35,i*0.9+0.3,0); g.add(mark);
+    }
+    g.position.set(5,-1,0); sc.add(g); return g;
+  },
+
+  megafono: (sc, col='#FE883C') => {
+    const g=new THREE.Group();
+    const mat=matStd(col,0.5,0.3);
+    const cono=new THREE.Mesh(new THREE.ConeGeometry(1.5,3,12,1,true),mat); cono.rotation.z=Math.PI/2; cono.position.set(1.5,0,0); g.add(cono);
+    const mango=new THREE.Mesh(new THREE.CylinderGeometry(0.2,0.2,2,8),matStd('#333',0.8)); mango.rotation.z=Math.PI/2; mango.position.set(-1,0,0); g.add(mango);
+    // Ondas
+    for(let i=1;i<=3;i++){
+      const onda=new THREE.Mesh(new THREE.TorusGeometry(i*0.8,0.06,8,20,Math.PI*0.7),matBasic(col,0.4));
+      onda.position.set(3,0,0); onda.rotation.y=Math.PI/2; g.add(onda);
+    }
+    g.position.set(-2,1,0); sc.add(g); return g;
+  },
+
+  reloj: (sc, col='#888888') => {
+    const g=new THREE.Group();
+    const mat=matStd(col,0.3,0.6);
+    const cara=new THREE.Mesh(new THREE.CylinderGeometry(2,2,0.3,32),mat); cara.rotation.x=Math.PI/2; g.add(cara);
+    const fondo=new THREE.Mesh(new THREE.CircleGeometry(1.9,32),matStd('#f0f0f0',0.4)); fondo.position.z=0.16; g.add(fondo);
+    const hLarg=new THREE.Mesh(new THREE.BoxGeometry(0.1,1.4,0.1),matBasic('#111')); hLarg.position.set(0,0.7,0.2); g.add(hLarg);
+    const hCort=new THREE.Mesh(new THREE.BoxGeometry(0.12,1.0,0.1),matBasic('#111')); hCort.position.set(0.5,0.5,0.2); hCort.rotation.z=-0.5; g.add(hCort);
+    sc.add(g); return g;
+  },
+
+  escudo: (sc, col='#B8F259') => {
+    const g=new THREE.Group();
+    const mat=matStd(col,0.4,0.5);
+    const pts=[new THREE.Vector3(-1.5,2,0),new THREE.Vector3(1.5,2,0),new THREE.Vector3(1.5,-0.5,0),new THREE.Vector3(0,-2,0),new THREE.Vector3(-1.5,-0.5,0)];
+    const shape=new THREE.Shape(); shape.moveTo(-1.5,2); shape.lineTo(1.5,2); shape.lineTo(1.5,-0.5); shape.lineTo(0,-2); shape.lineTo(-1.5,-0.5); shape.closePath();
+    const geo=new THREE.ExtrudeGeometry(shape,{depth:0.3,bevelEnabled:false});
+    const esc=new THREE.Mesh(geo,mat); g.add(esc);
+    sc.add(g); return g;
+  },
+
+  cadenas: (sc, col='#888888') => {
+    const g=new THREE.Group();
+    const mat=matStd(col,0.3,0.7);
+    for(let i=0;i<6;i++){
+      const eslabon=new THREE.Mesh(new THREE.TorusGeometry(0.4,0.12,8,16),mat);
+      eslabon.position.set(i*0.6-1.5,-i*0.3,0); eslabon.rotation.z=i%2===0?0:Math.PI/2; g.add(eslabon);
+    }
+    g.position.set(0,0,0); sc.add(g); return g;
+  },
 };
 
-// Materiales reutilizables por color
-const matStd  = (col, rough=0.7, metal=0) => new THREE.MeshStandardMaterial({ color: hexCol(col), roughness: rough, metalness: metal });
-const matBasic = (col, op=1) => new THREE.MeshBasicMaterial({ color: hexCol(col), transparent: op<1, opacity: op });
-
-function buildCamion(scene, col) {
-  const g = new THREE.Group();
-  const cajaMat = matStd('#d0c8b8', 0.7);
-  const cabMat  = matStd(col, 0.5, 0.2);
-  const negro   = matStd('#111111', 1);
-  const intM    = new THREE.MeshStandardMaterial({ color: hexCol('#040402'), side: THREE.BackSide });
-  const vidrio  = matStd('#3a4a60', 0.3, 0.5);
-
-  const caja = new THREE.Mesh(new THREE.BoxGeometry(7,3.2,3.6), cajaMat);
-  caja.position.set(-1.5,0.4,0); caja.castShadow=true; g.add(caja);
-  const interior = new THREE.Mesh(new THREE.BoxGeometry(6.6,2.8,3.2), intM);
-  interior.position.set(-1.5,0.4,0); g.add(interior);
-
-  // Cruz blanca
-  const cruMat = matBasic('#ffffff');
-  const cv = new THREE.Mesh(new THREE.BoxGeometry(0.15,1.2,0.08), cruMat);
-  cv.position.set(-1.5,0.4,1.86); g.add(cv);
-  const ch = new THREE.Mesh(new THREE.BoxGeometry(1.2,0.15,0.08), cruMat);
-  ch.position.set(-1.5,0.4,1.86); g.add(ch);
-
-  const cab = new THREE.Mesh(new THREE.BoxGeometry(3,3.2,3.6), cabMat);
-  cab.position.set(3.5,0.3,0); cab.castShadow=true; g.add(cab);
-  const para = new THREE.Mesh(new THREE.BoxGeometry(0.1,1.8,2.8), vidrio);
-  para.position.set(5.05,0.6,0); g.add(para);
-  const ch2 = new THREE.Mesh(new THREE.BoxGeometry(10,0.5,3.2), negro);
-  ch2.position.set(0,-1.4,0); g.add(ch2);
-
-  const rGeo = new THREE.CylinderGeometry(0.85,0.85,0.5,14);
-  [[-3,1.7],[-3,-1.7],[0,1.7],[0,-1.7],[3.5,1.7],[3.5,-1.7]].forEach(([x,z])=>{
-    const r = new THREE.Mesh(rGeo, negro);
-    r.rotation.z=Math.PI/2; r.position.set(x,-1.65,z); g.add(r);
-  });
-  // Faro
-  const farMat = matBasic('#fff4c4');
-  [[5.05,-0.4,0.8],[5.05,-0.4,-0.8]].forEach(([x,y,z])=>{
-    const f2 = new THREE.Mesh(new THREE.BoxGeometry(0.1,0.4,0.4), farMat);
-    f2.position.set(x,y,z); g.add(f2);
-  });
-  g.position.set(2,0,0);
-  scene.add(g);
-  return g;
-}
-
-function buildPersonas(scene, n, acento) {
-  const cols = ['#EA0A0A','#2f7ac7','#f2c230',C.verde,'#d64f8c',C.naranja,'#aaaaaa'];
-  const pieles = ['#6b3a24','#7a4a2a','#5a2e18','#8a5a3a','#4a2010'];
-  const alturas = [1.1,1.0,1.15,0.95,1.05,0.65,1.1,1.0];
-  const g = new THREE.Group();
-  for (let i=0; i<Math.min(n,8); i++) {
-    const pg = new THREE.Group();
-    const h = alturas[i%alturas.length];
-    const an = h<0.8 ? 0.20 : 0.30;
-    const mat = matStd(cols[i%cols.length], 0.8);
-    const piel = matStd(pieles[i%pieles.length], 0.9);
-    const cuerpo = new THREE.Mesh(new THREE.CylinderGeometry(an,an*0.85,h*1.1,8), mat);
-    cuerpo.position.set(0,0,0); cuerpo.castShadow=true; pg.add(cuerpo);
-    const cabR = h<0.8 ? 0.21 : 0.27;
-    const cab = new THREE.Mesh(new THREE.SphereGeometry(cabR,8,8), piel);
-    cab.position.set(0,h*0.55+cabR,0); pg.add(cab);
-    const pAlt = h*0.85;
-    const p1 = new THREE.Mesh(new THREE.CylinderGeometry(an*0.32,an*0.28,pAlt,6), piel);
-    p1.position.set(-an*0.45,-(h*0.55+pAlt*0.5),0); pg.add(p1);
-    const p2 = new THREE.Mesh(new THREE.CylinderGeometry(an*0.32,an*0.28,pAlt,6), piel);
-    p2.position.set(an*0.45,-(h*0.55+pAlt*0.5),0); pg.add(p2);
-    // Niño al lado de la persona 4
-    if (i===4) {
-      const nino = new THREE.Group();
-      const nMat = matStd(cols[(i+2)%cols.length], 0.8);
-      const nc = new THREE.Mesh(new THREE.CylinderGeometry(0.2,0.17,0.65,8), nMat);
-      nc.position.set(0,0,0); nino.add(nc);
-      const nh = new THREE.Mesh(new THREE.SphereGeometry(0.18,8,8), piel);
-      nh.position.set(0,0.55,0); nino.add(nh);
-      const np1 = new THREE.Mesh(new THREE.CylinderGeometry(0.07,0.06,0.5,6), piel);
-      np1.position.set(-0.09,-0.57,0); nino.add(np1);
-      const np2 = new THREE.Mesh(new THREE.CylinderGeometry(0.07,0.06,0.5,6), piel);
-      np2.position.set(0.09,-0.57,0); nino.add(np2);
-      nino.position.set(-0.9,-0.25,0.3);
-      pg.add(nino);
-    }
-    const profZ = (i%2)*0.5 + (i%3)*0.18;
-    pg.position.set(-6+i*1.5,-1.6+h*0.05*-1,profZ);
-    pg.rotation.y = -0.06*(i%3);
-    g.add(pg);
-  }
-  scene.add(g);
-  return g;
-}
-
-function buildCaja(scene, col) {
-  const g = new THREE.Group();
-  const bMat = matStd('#2a3533', 0.6, 0.3);
-  const edgeMat = matBasic(col, 0.7);
-  const intM = new THREE.MeshStandardMaterial({ color:hexCol('#040c0a'), side:THREE.BackSide });
-  const cuerpo = new THREE.Mesh(new THREE.BoxGeometry(5,4,4), bMat);
-  cuerpo.position.set(0,0,0); cuerpo.castShadow=true; g.add(cuerpo);
-  const interior = new THREE.Mesh(new THREE.BoxGeometry(4.6,3.6,3.6), intM);
-  interior.position.set(0,0,0); g.add(interior);
-  const eGeo = new THREE.EdgesGeometry(new THREE.BoxGeometry(5.1,4.1,4.1));
-  g.add(new THREE.LineSegments(eGeo, new THREE.LineBasicMaterial({ color:hexCol(col), opacity:0.7, transparent:true })));
-  const cruMat = matBasic(col);
-  const cv = new THREE.Mesh(new THREE.BoxGeometry(0.15,1.4,0.1), cruMat);
-  cv.position.set(0,0,2.06); g.add(cv);
-  const ch = new THREE.Mesh(new THREE.BoxGeometry(1.4,0.15,0.1), cruMat);
-  ch.position.set(0,0,2.06); g.add(ch);
-  // Tapa abierta
-  const tapa = new THREE.Mesh(new THREE.BoxGeometry(5,0.15,4), bMat);
-  tapa.position.set(0,2.3,-2.6); tapa.rotation.x=-Math.PI/3; g.add(tapa);
-  scene.add(g);
-  return g;
-}
-
-function buildMonedas(scene, n, col) {
-  const g = new THREE.Group();
-  const mat = new THREE.MeshStandardMaterial({ color:hexCol(col), metalness:0.8, roughness:0.2 });
-  for (let i=0; i<Math.min(n,5); i++) {
-    const m = new THREE.Mesh(new THREE.CylinderGeometry(0.8,0.8,0.15,16), mat);
-    m.position.set(i*1.1-n*0.55,-2.5+i*0.3,i*0.25);
-    m.rotation.x=0.2+i*0.15; m.rotation.z=i*0.08;
-    g.add(m);
-  }
-  g.position.set(-8,0,0);
-  scene.add(g);
-  return g;
-}
-
-function buildGrafico(scene, col) {
-  const g = new THREE.Group();
-  const alturas = [4.5,3.8,3.0,2.2,1.4];
-  alturas.forEach((h,i)=>{
-    const isRed = i>1;
-    const bMat = matStd(isRed?col:'#444444', 0.6);
-    if (isRed) bMat.emissive=hexCol(col); bMat.emissiveIntensity=isRed?0.3:0;
-    const bar = new THREE.Mesh(new THREE.BoxGeometry(0.9,h,0.9), bMat);
-    bar.position.set(-4+i*2,h/2-3,0); bar.castShadow=true; g.add(bar);
-  });
-  // Flecha hacia abajo
-  const fMat = matStd(col, 0.4, 0.2);
-  const fBody = new THREE.Mesh(new THREE.BoxGeometry(0.3,3,0.3), fMat);
-  fBody.position.set(5.5,-0.5,0); g.add(fBody);
-  const fHead = new THREE.Mesh(new THREE.ConeGeometry(0.6,1,4), fMat);
-  fHead.position.set(5.5,-2.5,0); fHead.rotation.z=Math.PI; g.add(fHead);
-  scene.add(g);
-  return g;
-}
-
-function buildEdificio(scene, col) {
-  const g = new THREE.Group();
-  const eMat = matStd(col, 0.9);
-  const eRoto = matStd('#1a1a1a', 1);
-  const edif = new THREE.Mesh(new THREE.BoxGeometry(4,8,3), eMat);
-  edif.position.set(0,1,0); edif.castShadow=true; g.add(edif);
-  const roto = new THREE.Mesh(new THREE.BoxGeometry(4,3,3), eRoto);
-  roto.position.set(0,6.5,0); roto.rotation.z=0.3; g.add(roto);
-  // Ventanas
-  const vMat = new THREE.MeshBasicMaterial({ color:hexCol('#ffe8a0'), transparent:true, opacity:0.6 });
-  const vOff = [[-1,2],[1,2],[-1,0],[1,0],[-1,-2]];
-  vOff.forEach(([wx,wy])=>{
-    const v = new THREE.Mesh(new THREE.BoxGeometry(0.6,0.8,0.1), vMat);
-    v.position.set(wx,wy,1.56); g.add(v);
-  });
-  // Escombros
-  [[-2,-2.5,1],[2,-2.5,-1],[-1,-2.5,-1],[3,-2.5,0]].forEach(([x,y,z])=>{
-    const e = new THREE.Mesh(new THREE.BoxGeometry(0.8+random(`esc-w-${x}-${z}`)*0.4,0.5,0.8), eRoto);
-    e.position.set(x,y,z); e.rotation.y=random(`esc-r-${x}-${z}`)*Math.PI; g.add(e);
-  });
-  scene.add(g);
-  return g;
-}
-
-function buildLlamas(scene, n, col) {
-  const g = new THREE.Group();
-  for (let i=0; i<Math.min(n,5); i++) {
-    const lMat = new THREE.MeshStandardMaterial({
-      color: hexCol(i%2===0?'#EA0A0A':C.naranja),
-      emissive: hexCol(i%2===0?'#880000':'#883300'),
-      emissiveIntensity:1, transparent:true, opacity:0.85
-    });
-    const ll = new THREE.Mesh(new THREE.ConeGeometry(0.4+i*0.1,1.5+i*0.3,6), lMat);
-    ll.position.set(i*1.4-n*0.7,-2+0.75+i*0.15,i*0.2); g.add(ll);
-  }
-  g.position.set(-8,0,0);
-  scene.add(g);
-  return g;
-}
-
+// ─── Fondo y elementos de escena ──────────────────────────────────────────
 function buildMontanias(scene, atmCfg) {
   const col = new THREE.Color(atmCfg.fondo).multiplyScalar(1.5);
   [[-22,-30,14,7],[-6,-32,18,8],[8,-34,12,5],[24,-30,16,7]].forEach(([x,z,h,r])=>{
-    const m = new THREE.Mesh(new THREE.ConeGeometry(r,h,5), new THREE.MeshStandardMaterial({color:col,roughness:1}));
+    const m=new THREE.Mesh(new THREE.ConeGeometry(r,h,5),new THREE.MeshStandardMaterial({color:col,roughness:1}));
     m.position.set(x,h/2-3,z); scene.add(m);
   });
 }
 
 function buildSol(scene, atm) {
-  if (atm==='atardecer') {
-    const sol = new THREE.Mesh(new THREE.SphereGeometry(5,16,16), matBasic('#fbc27a',1));
+  if(atm==='atardecer') {
+    const sol=new THREE.Mesh(new THREE.SphereGeometry(5,16,16),matBasic('#fbc27a'));
     sol.position.set(-10,2,-45); scene.add(sol);
-    const halo = new THREE.Mesh(new THREE.SphereGeometry(10,16,16), new THREE.MeshBasicMaterial({color:hexCol('#f08a5d'),transparent:true,opacity:0.1,side:THREE.BackSide}));
-    halo.position.copy(sol.position); scene.add(halo);
-    return sol;
+    const halo=new THREE.Mesh(new THREE.SphereGeometry(10,16,16),new THREE.MeshBasicMaterial({color:hexCol('#f08a5d'),transparent:true,opacity:0.1,side:THREE.BackSide}));
+    halo.position.copy(sol.position); scene.add(halo); return sol;
   }
-  if (atm==='noche') {
-    const luna = new THREE.Mesh(new THREE.SphereGeometry(4,16,16), matBasic('#c8d8f0',0.9));
+  if(atm==='noche') {
+    const luna=new THREE.Mesh(new THREE.SphereGeometry(4,16,16),matBasic('#c8d8f0',0.9));
     luna.position.set(12,5,-40); scene.add(luna);
   }
   return null;
@@ -316,7 +428,7 @@ function buildSol(scene, atm) {
 function buildParticulas(scene, acento, seed) {
   const N=250, pPos=new Float32Array(N*3), pCol=new Float32Array(N*3);
   const ac=hexCol(acento);
-  for (let i=0;i<N;i++) {
+  for(let i=0;i<N;i++){
     pPos[i*3]  =(random(`${seed}-x-${i}`)-0.5)*70;
     pPos[i*3+1]=random(`${seed}-y-${i}`)*22-3;
     pPos[i*3+2]=(random(`${seed}-z-${i}`)-0.5)*70;
@@ -328,113 +440,84 @@ function buildParticulas(scene, acento, seed) {
   pGeo.setAttribute('color',new THREE.BufferAttribute(pCol,3));
   const pts=new THREE.Points(pGeo,new THREE.PointsMaterial({size:0.09,vertexColors:true,transparent:true,opacity:0.5}));
   scene.add(pts);
-  const baseY = Float32Array.from({length:N}, (_,i)=>pPos[i*3+1]);
-  return {geo:pGeo,pos:pPos,N,baseY};
+  return {geo:pGeo,pos:pPos,N,baseY:Float32Array.from({length:N},(_,i)=>pPos[i*3+1])};
 }
 
 // ─── Escena Three.js ──────────────────────────────────────────────────────
-// Una escena por cada bloque (0-3), preconstruida con useMemo-equivalent
-// En Remotion usamos useMemo via React para no reconstruir cada frame
-
-
 function useEscena3D(datos, acento) {
   return useMemo(() => {
     const atmKey = datos.atmosfera || 'atardecer';
     const atmCfg = ATMOSFERAS[atmKey] || ATMOSFERAS.atardecer;
     const scene = new THREE.Scene();
-    // background y fog se declaran en el JSX de ThreeCanvas (escena raíz)
+    scene.background = new THREE.Color(atmCfg.fondo);
+    scene.fog = new THREE.Fog(atmCfg.niebla, 25, 90);
 
-    // Luces
-    // Three >= r155 usa luces físicas: con decay 2 la luz cae con el cuadrado de la distancia
-    // y la escena queda negra. decay 0 reproduce el comportamiento del prototipo (r128).
-    scene.add(new THREE.AmbientLight(0xffffff, 0.35));
-    scene.add(new THREE.HemisphereLight(atmCfg.luz2.col, atmCfg.suelo, 0.9));
-    const dir = new THREE.DirectionalLight(atmCfg.luz1.col, 1.2);
-    dir.position.set(...atmCfg.luz1.pos); scene.add(dir);
-    const pL1 = new THREE.PointLight(atmCfg.luz1.col, atmCfg.luz1.int, 0, 0);
+    scene.add(new THREE.AmbientLight(0x111111, 1));
+    const pL1 = new THREE.PointLight(atmCfg.luz1.col, atmCfg.luz1.int, 70);
     pL1.position.set(...atmCfg.luz1.pos); pL1.castShadow=true; scene.add(pL1);
-    const pL2 = new THREE.PointLight(atmCfg.luz2.col, atmCfg.luz2.int, 0, 0);
+    const pL2 = new THREE.PointLight(atmCfg.luz2.col, atmCfg.luz2.int, 50);
     pL2.position.set(...atmCfg.luz2.pos); scene.add(pL2);
 
-    // Suelo
-    const suelo = new THREE.Mesh(new THREE.PlaneGeometry(100,100), new THREE.MeshStandardMaterial({color:atmCfg.suelo,roughness:1}));
+    const suelo=new THREE.Mesh(new THREE.PlaneGeometry(100,100),new THREE.MeshStandardMaterial({color:atmCfg.suelo,roughness:1}));
     suelo.rotation.x=-Math.PI/2; suelo.position.y=-3; suelo.receiveShadow=true; scene.add(suelo);
 
-    // Elementos de fondo
     buildMontanias(scene, atmCfg);
-    const sol = buildSol(scene, atmKey);
-    const particulas = buildParticulas(scene, acento, `esc${datos._idx}`);
+    const sol=buildSol(scene, atmKey);
+    const particulas=buildParticulas(scene, acento, `esc${datos._idx}`);
 
-    // Objetos según JSON de Claude
+    // Instanciar módulos desde el JSON de Claude
+    const op=datos.objeto_principal;
+    const os=datos.objeto_secundario;
     let obj1=null, obj2=null;
-    const op = datos.objeto_principal;
-    const os = datos.objeto_secundario;
-    const col1 = op?.color || acento;
 
-    if (op?.tipo==='camion')   obj1=buildCamion(scene, col1);
-    if (op?.tipo==='caja')     obj1=buildCaja(scene, col1);
-    if (op?.tipo==='grafico')  obj1=buildGrafico(scene, col1);
-    if (op?.tipo==='edificio') obj1=buildEdificio(scene, col1);
-    if (os?.tipo==='personas') obj2=buildPersonas(scene, os.cantidad||5, acento);
-    if (os?.tipo==='monedas')  obj2=buildMonedas(scene, os.cantidad||3, acento);
-    if (os?.tipo==='llamas')   obj2=buildLlamas(scene, os.cantidad||3, acento);
+    if(op && MODULOS[op.tipo]) {
+      obj1=MODULOS[op.tipo](scene, op.color||acento, op.x||0, op.y||0, op.z||0);
+    }
+    if(os && MODULOS[os.tipo]) {
+      const ox=os.tipo==='multitud'||os.tipo==='manifestantes'?-8:(os.x||-8);
+      obj2=MODULOS[os.tipo](scene, os.color||acento, ox, os.y||0, os.z||0);
+    }
 
     return { scene, pL1, pL2, particulas, obj1, obj2, sol };
   }, [datos._idx, datos.atmosfera, datos.objeto_principal?.tipo, datos.objeto_secundario?.tipo]);
 }
 
-// ─── Componente de una escena completa ───────────────────────────────────
+// ─── Componente de escena ─────────────────────────────────────────────────
 const EscenaThree = ({ datos, encuadreIdx, f, fps, dur }) => {
   const { width, height } = useVideoConfig();
   const escenaIdx = datos._idx || 0;
   const encDefs = ENCUADRES_POR_ESCENA[escenaIdx] || ENCUADRES_POR_ESCENA[0];
   const encDef = encDefs[encuadreIdx] || encDefs[0];
   const acento = datos.color_acento || C.naranja;
-  const { scene, pL1, particulas, obj1, obj2, sol } = useEscena3D(datos, acento);
+  const { scene, pL1, particulas, obj1, sol } = useEscena3D(datos, acento);
 
-  // Posición de cámara determinista por frame
   const camPos = camaraPos(encDef, f, dur);
-  const camLook = camaraLook(encDef, f, dur);
+  const camLook = camaraLook(encDef, f);
 
-  // Animar partículas
+  // Partículas deterministas por frame
   const pPos = particulas.pos;
-  for (let k=0; k<particulas.N; k++) {
-    // Posición calculada desde el frame: Remotion renderiza frames en paralelo y desordenados
-    pPos[k*3+1] = ((particulas.baseY[k] + 3 + f*0.004*30) % 22) - 3;
+  for(let k=0;k<particulas.N;k++){
+    pPos[k*3+1]=((particulas.baseY[k]+3+f*0.004*30)%22)-3;
   }
   particulas.geo.attributes.position.needsUpdate=true;
 
-  // Latido de la luz
-  pL1.intensity = (ATMOSFERAS[datos.atmosfera||'atardecer'].luz1.int) * (1+Math.sin(f*0.08)*0.15);
+  pL1.intensity=(ATMOSFERAS[datos.atmosfera||'atardecer'].luz1.int)*(1+Math.sin(f*0.08)*0.15);
+  if(sol) sol.scale.setScalar(1+Math.sin(f*0.05)*0.03);
+  if(obj1){ obj1.position.y=Math.sin(f*0.04)*0.06; obj1.rotation.y=Math.sin(f*0.015)*0.04; }
 
-  // Sol pulsando
-  if (sol) sol.scale.setScalar(1+Math.sin(f*0.05)*0.03);
-
-  // Movimiento sutil del objeto principal
-  if (obj1) {
-    obj1.position.y = Math.sin(f*0.04)*0.06;
-    obj1.rotation.y = Math.sin(f*0.015)*0.04;
-  }
-
-  // Actualizar cámara directamente en la escena Three.js
-  // En render headless onCreated solo se llama una vez, así que
-  // mutamos la cámara de la escena directamente cada frame
-  const camRef = useMemo(() => {
-    const cam = new THREE.PerspectiveCamera(55, width/height, 0.1, 200);
-    cam.manual = true;
+  const camRef = useMemo(()=>{
+    const cam=new THREE.PerspectiveCamera(55,width/height,0.1,200);
     return cam;
-  }, [width, height]);
-  
-  camRef.position.set(camPos.x, camPos.y, camPos.z);
-  camRef.lookAt(camLook.x, camLook.y, camLook.z);
+  },[width,height]);
+  camRef.position.set(camPos.x,camPos.y,camPos.z);
+  camRef.lookAt(camLook.x,camLook.y,camLook.z);
   camRef.updateProjectionMatrix();
 
   return (
     <ThreeCanvas width={width} height={height} style={{position:'absolute',left:0,top:0}}
-      camera={camRef} flat linear
+      camera={camRef}
+      onCreated={({camera})=>{ camera.lookAt(camLook.x,camLook.y,camLook.z); }}
     >
-      <color attach="background" args={[ATMOSFERAS[datos.atmosfera||'atardecer'].fondo]}/>
-      <fog attach="fog" args={[ATMOSFERAS[datos.atmosfera||'atardecer'].niebla, 25, 90]}/>
       <primitive object={scene}/>
     </ThreeCanvas>
   );
@@ -442,26 +525,16 @@ const EscenaThree = ({ datos, encuadreIdx, f, fps, dur }) => {
 
 // ─── Cierre de marca ──────────────────────────────────────────────────────
 const CierreVisual = ({ acento, f, fps, dur }) => {
-  const col = acento || C.verde;
-  const rayos = interpolate(f,[8,60],[0,1],EO(Easing.out(Easing.cubic)));
-  const lat   = 1+Math.sin(f*0.08)*0.06;
-  const p     = interpolate(f,[0,Math.max(1,dur)],[0,1],EO(Easing.inOut(Easing.cubic)));
-  const LIENZO = {position:'absolute',left:0,top:0,width:1080,height:1920};
+  const col=acento||C.verde;
+  const rayos=interpolate(f,[8,60],[0,1],EO(Easing.out(Easing.cubic)));
+  const lat=1+Math.sin(f*0.08)*0.06;
+  const p=interpolate(f,[0,Math.max(1,dur)],[0,1],EO(Easing.inOut(Easing.cubic)));
+  const LIENZO={position:'absolute',left:0,top:0,width:1080,height:1920};
   return (
-    <AbsoluteFill style={{
-      transform:`scale(${interpolate(p,[0,1],[1.0,1.4])}) translateY(${interpolate(p,[0,1],[0,40])}px)`,
-      transformOrigin:'540px 850px', overflow:'hidden',
-      background:`radial-gradient(ellipse at 50% 55%, ${col}14 0%, #000 70%)`,
-    }}>
+    <AbsoluteFill style={{transform:`scale(${interpolate(p,[0,1],[1.0,1.4])}) translateY(${interpolate(p,[0,1],[0,40])}px)`,transformOrigin:'540px 850px',overflow:'hidden',background:`radial-gradient(ellipse at 50% 55%, ${col}14 0%, #000 70%)`}}>
       <svg viewBox="0 0 1080 1920" width="1080" height="1920" style={LIENZO}>
-        {Array.from({length:18},(_,k)=>{
-          const ang=(k/18)*Math.PI*2+f*0.0025,ini=170,fin=170+1000*rayos;
-          return <line key={`r${k}`} x1={540+Math.cos(ang)*ini} y1={860+Math.sin(ang)*ini} x2={540+Math.cos(ang)*fin} y2={860+Math.sin(ang)*fin} stroke={k%3===0?C.lima:col} strokeWidth={k%3===0?3:1.5} opacity={0.22}/>;
-        })}
-        {Array.from({length:5},(_,k)=>{
-          const t=((f*0.7+k*52)%260)/260;
-          return <circle key={`o${k}`} cx={540} cy={860} r={120+t*900} fill="none" stroke={col} strokeWidth={3-t*2.2} opacity={(1-t)*0.5}/>;
-        })}
+        {Array.from({length:18},(_,k)=>{const ang=(k/18)*Math.PI*2+f*0.0025,ini=170,fin=170+1000*rayos;return <line key={`r${k}`} x1={540+Math.cos(ang)*ini} y1={860+Math.sin(ang)*ini} x2={540+Math.cos(ang)*fin} y2={860+Math.sin(ang)*fin} stroke={k%3===0?C.lima:col} strokeWidth={k%3===0?3:1.5} opacity={0.22}/>;})}
+        {Array.from({length:5},(_,k)=>{const t=((f*0.7+k*52)%260)/260;return <circle key={`o${k}`} cx={540} cy={860} r={120+t*900} fill="none" stroke={col} strokeWidth={3-t*2.2} opacity={(1-t)*0.5}/>;})}
         <circle cx={540} cy={860} r={260*lat} fill={col} opacity="0.08"/>
         <circle cx={540} cy={860} r={70*lat} fill="none" stroke={col} strokeWidth={4} opacity={interpolate(f,[0,20],[0,0.8],CL)}/>
       </svg>
@@ -469,10 +542,8 @@ const CierreVisual = ({ acento, f, fps, dur }) => {
   );
 };
 
-// ─── Flash ────────────────────────────────────────────────────────────────
 const Flash = ({f}) => <AbsoluteFill style={{backgroundColor:'#000',opacity:interpolate(f,[0,6],[0.6,0],CL),zIndex:40,pointerEvents:'none'}}/>;
 
-// ─── Overlay + Gancho ─────────────────────────────────────────────────────
 const spr = (f,fps,delay=0,cfg={damping:14,stiffness:85}) => spring({frame:Math.max(0,f-delay),fps,config:cfg});
 
 const GanchoTexto = ({lineas, acento, f, fps}) => {
@@ -483,11 +554,9 @@ const GanchoTexto = ({lineas, acento, f, fps}) => {
       {ls.map((l,i)=>{
         const ultima=i===ls.length-1&&ls.length>1,accentLine=i===1;
         const s=spr(f,fps,8+i*10);
-        return (
-          <div key={i} style={{opacity:interpolate(f-(8+i*10),[0,7],[0,1],CL),transform:`translateY(${interpolate(s,[0,1],[70,0])}px)`,marginBottom:6}}>
-            <span style={{fontFamily:ROBOTO,fontWeight:900,fontSize:108,lineHeight:1.0,letterSpacing:-2,display:'inline-block',color:ultima?C.negro:accentLine?C.verde:C.blanco,backgroundColor:ultima?acento:'transparent',padding:ultima?'4px 22px 10px':0,textShadow:ultima?'none':'0 3px 25px rgba(0,0,0,0.95)'}}>{l}</span>
-          </div>
-        );
+        return (<div key={i} style={{opacity:interpolate(f-(8+i*10),[0,7],[0,1],CL),transform:`translateY(${interpolate(s,[0,1],[70,0])}px)`,marginBottom:6}}>
+          <span style={{fontFamily:ROBOTO,fontWeight:900,fontSize:108,lineHeight:1.0,letterSpacing:-2,display:'inline-block',color:ultima?C.negro:accentLine?C.verde:C.blanco,backgroundColor:ultima?acento:'transparent',padding:ultima?'4px 22px 10px':0,textShadow:ultima?'none':'0 3px 25px rgba(0,0,0,0.95)'}}>{l}</span>
+        </div>);
       })}
       <div style={{marginTop:20,height:4,borderRadius:2,width:interpolate(Math.max(0,f-24),[0,28],[0,420],EO(Easing.out(Easing.cubic))),background:`linear-gradient(90deg,${acento},${C.verde})`}}/>
     </div>
@@ -502,33 +571,20 @@ const BarraProgreso = ({f,dur}) => <div style={{position:'absolute',bottom:0,lef
 export const EEVideo = ({ audioUrl, escenas }) => {
   const { durationInFrames, fps } = useVideoConfig();
   const frame = useCurrentFrame();
-
   const data = escenas && typeof escenas==='object' ? escenas : {};
   const escenas4 = Array.isArray(data.escenas) ? data.escenas : [];
-  const gancho   = data.gancho || {};
-  const acento   = data.color_acento || C.naranja;
-
-  // 4 escenas × 3 encuadres = 12 + cierre = 13
-  const TOTAL  = 13;
-  const durIl  = Math.floor(durationInFrames / TOTAL);
-
-  const secuencia = [
-    {esc:0,enc:0},{esc:0,enc:1},{esc:0,enc:2},
-    {esc:1,enc:0},{esc:1,enc:1},{esc:1,enc:2},
-    {esc:2,enc:0},{esc:2,enc:1},{esc:2,enc:2},
-    {esc:3,enc:0},{esc:3,enc:1},{esc:3,enc:2},
-  ];
+  const gancho = data.gancho || {};
+  const acento = data.color_acento || C.naranja;
+  const TOTAL=13, durIl=Math.floor(durationInFrames/TOTAL);
+  const secuencia=[{esc:0,enc:0},{esc:0,enc:1},{esc:0,enc:2},{esc:1,enc:0},{esc:1,enc:1},{esc:1,enc:2},{esc:2,enc:0},{esc:2,enc:1},{esc:2,enc:2},{esc:3,enc:0},{esc:3,enc:1},{esc:3,enc:2}];
 
   return (
     <AbsoluteFill style={{backgroundColor:C.negro,fontFamily:ROBOTO}}>
       {audioUrl ? <Audio src={audioUrl}/> : null}
-
-      {secuencia.map(({esc,enc},idx) => {
-        const desde   = idx * durIl;
-        const duracion = durIl;
-        const datoEsc  = escenas4[esc] ? {...escenas4[esc], _idx:esc} : {_idx:esc, atmosfera:'atardecer', color_acento:acento};
-        const esGancho = idx===0;
-
+      {secuencia.map(({esc,enc},idx)=>{
+        const desde=idx*durIl, duracion=durIl;
+        const datoEsc=escenas4[esc]?{...escenas4[esc],_idx:esc}:{_idx:esc,atmosfera:'atardecer',color_acento:acento};
+        const esGancho=idx===0;
         return (
           <Sequence key={`il${idx}`} from={desde} durationInFrames={duracion}>
             <AbsoluteFill>
@@ -541,29 +597,18 @@ export const EEVideo = ({ audioUrl, escenas }) => {
           </Sequence>
         );
       })}
-
-      {/* Cierre */}
-      {(()=>{
-        const desde=12*durIl, duracion=durationInFrames-desde;
-        return (
-          <Sequence key="cierre" from={desde} durationInFrames={duracion}>
-            <AbsoluteFill>
-              <CierreVisual acento={acento} f={frame-desde} fps={fps} dur={duracion}/>
-              <Marca f={frame-desde}/>
-              <BarraProgreso f={frame} dur={durationInFrames}/>
-            </AbsoluteFill>
-          </Sequence>
-        );
-      })()}
-
-      {/* Flashes */}
+      {(()=>{const desde=12*durIl,duracion=durationInFrames-desde;return(
+        <Sequence key="cierre" from={desde} durationInFrames={duracion}>
+          <AbsoluteFill>
+            <CierreVisual acento={acento} f={frame-desde} fps={fps} dur={duracion}/>
+            <Marca f={frame-desde}/>
+            <BarraProgreso f={frame} dur={durationInFrames}/>
+          </AbsoluteFill>
+        </Sequence>
+      );})()}
       {secuencia.map((_,idx)=>{
         const desde=(idx+1)*durIl-3;
-        return (
-          <Sequence key={`fl${idx}`} from={Math.max(0,desde)} durationInFrames={8}>
-            <Flash f={frame-Math.max(0,desde)}/>
-          </Sequence>
-        );
+        return(<Sequence key={`fl${idx}`} from={Math.max(0,desde)} durationInFrames={8}><Flash f={frame-Math.max(0,desde)}/></Sequence>);
       })}
     </AbsoluteFill>
   );
