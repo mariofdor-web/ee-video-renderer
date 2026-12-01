@@ -30,7 +30,7 @@ const R2_PUBLICO = 'https://pub-23f19a61958d4d0f9b21dfbf21caf071.r2.dev';
 // Railway no tiene GPU: swangle dibuja WebGL/Three.js por software.
 const CHROMIUM = {
   browserExecutable: '/usr/bin/chromium',
-  chromiumOptions: { gl: 'swangle' },
+  chromiumOptions: { gl: 'angle' },
 };
 
 // ── Estado en memoria de los jobs ──────────────────────────────────────────────
